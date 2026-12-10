@@ -1,5 +1,5 @@
 addSbtPlugin("com.47deg"          % "sbt-microsites"           % "1.4.4")
-addSbtPlugin("org.scalameta"      % "sbt-scalafmt"             % "2.5.5")
+addSbtPlugin("org.scalameta"      % "sbt-scalafmt"             % "2.5.6")
 addSbtPlugin("com.github.sbt"     % "sbt-ci-release"           % "1.12.1")
 addSbtPlugin("org.scala-js"       % "sbt-scalajs"              % "1.23.0")
 addSbtPlugin("org.portable-scala" % "sbt-scalajs-crossproject" % "1.4.0")
