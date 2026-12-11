@@ -1,5 +1,5 @@
-import sbtcrossproject.CrossPlugin.autoImport.crossProject
 import _root_.org.typelevel.scalacoptions.ScalacOptions
+import sbtcrossproject.CrossPlugin.autoImport.crossProject
 
 lazy val scalaVersion3 = "3.3.6"
 lazy val scalaVersions = List(scalaVersion3)
@@ -133,9 +133,18 @@ val root = project
     coreJS,
     mtlJVM,
     mtlJS,
-    docs
+    docs,
+    scalafixRules
   )
   .settings(
     publishArtifact    := false,
     crossScalaVersions := Nil
+  )
+
+lazy val scalafixRules = project
+  .in(file("scalafix"))
+  .settings(
+    scalaVersion                           := "2.13.18",
+    libraryDependencies += "ch.epfl.scala" %% "scalafix-core" % "0.14.7",
+    publish / skip                         := true
   )
