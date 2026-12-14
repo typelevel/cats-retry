@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+  <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="generator" content="Typelevel Laika + Helium Theme" />
+  <title>Combinators</title>
+  
+  <meta name="author" content="Chris Birchall"/>
+  
+  <meta name="author" content="Luka Jacobowitz"/>
+  
+  <meta name="author" content="Alejandro Torres"/>
+  
+  <meta name="author" content="Cristian Cantarero Dávila"/>
+  
+  
+  <meta name="description" content="cats-retry"/>
+  
+  
+  
+  <link rel="icon" sizes="32x32" type="image/png" href="https://typelevel.org/img/favicon.png"/>
+  
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700">
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Fira+Mono:500">
+  
+  <link rel="stylesheet" type="text/css" href="helium/site/icofont.min.css" />
+    <link rel="stylesheet" type="text/css" href="helium/site/laika-helium.css" />
+  <script src="helium/site/laika-helium.js"></script>
+  
+  
+  <script> /* for avoiding page load transitions */ </script>
+</head>
+
+  <body>
+
+    <header id="top-bar" class="light-default dark-default">
+
+  <div class="row">
+    <a id="nav-icon">
+      <i class="icofont-laika navigationMenu" title="Navigation">&#xefa2;</i>
+    </a>
+    
+    
+  </div>
+
+  <a class="image-link" href="https://typelevel.org"><img src="https://typelevel.org/img/logo.svg"></a>
+
+  <div class="row links">
+    
+    <a class="icon-link svg-link" href="https://github.com/typelevel/cats-retry"><span class="github" title="Source Code"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+  <g class="svg-shape">
+    <path d="M49.995,1c-27.609,-0 -49.995,22.386 -49.995,50.002c-0,22.09 14.325,40.83 34.194,47.444c2.501,0.458 3.413,-1.086 3.413,-2.412c0,-1.185 -0.043,-4.331 -0.067,-8.503c-13.908,3.021 -16.843,-6.704 -16.843,-6.704c-2.274,-5.773 -5.552,-7.311 -5.552,-7.311c-4.54,-3.103 0.344,-3.042 0.344,-3.042c5.018,0.356 7.658,5.154 7.658,5.154c4.46,7.64 11.704,5.433 14.552,4.156c0.454,-3.232 1.744,-5.436 3.174,-6.685c-11.102,-1.262 -22.775,-5.553 -22.775,-24.713c-0,-5.457 1.949,-9.92 5.147,-13.416c-0.516,-1.265 -2.231,-6.348 0.488,-13.233c0,0 4.199,-1.344 13.751,5.126c3.988,-1.108 8.266,-1.663 12.518,-1.682c4.245,0.019 8.523,0.574 12.517,1.682c9.546,-6.47 13.736,-5.126 13.736,-5.126c2.728,6.885 1.013,11.968 0.497,13.233c3.204,3.496 5.141,7.959 5.141,13.416c0,19.209 -11.691,23.436 -22.83,24.673c1.795,1.544 3.394,4.595 3.394,9.26c0,6.682 -0.061,12.076 -0.061,13.715c0,1.338 0.899,2.894 3.438,2.406c19.853,-6.627 34.166,-25.354 34.166,-47.438c-0,-27.616 -22.389,-50.002 -50.005,-50.002"/>
+  </g>
+</svg></span></a>
+    
+    <a class="icon-link glyph-link" href="https://discord.gg/XF3CXcMzqD"><i class="icofont-laika chat" title="Chat">&#xeed5;</i></a>
+    
+    <a class="icon-link svg-link" href="https://fosstodon.org/@typelevel"><span class="mastodon" title="Mastodon"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <g class="svg-shape">
+    <path d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z"/>
+  </g>
+</svg></span></a>
+    
+  </div>  
+
+</header>
+    
+    <nav id="sidebar">
+
+  <div class="row">
+    
+    <a class="icon-link svg-link" href="https://github.com/typelevel/cats-retry"><span class="github" title="Source Code"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+  <g class="svg-shape">
+    <path d="M49.995,1c-27.609,-0 -49.995,22.386 -49.995,50.002c-0,22.09 14.325,40.83 34.194,47.444c2.501,0.458 3.413,-1.086 3.413,-2.412c0,-1.185 -0.043,-4.331 -0.067,-8.503c-13.908,3.021 -16.843,-6.704 -16.843,-6.704c-2.274,-5.773 -5.552,-7.311 -5.552,-7.311c-4.54,-3.103 0.344,-3.042 0.344,-3.042c5.018,0.356 7.658,5.154 7.658,5.154c4.46,7.64 11.704,5.433 14.552,4.156c0.454,-3.232 1.744,-5.436 3.174,-6.685c-11.102,-1.262 -22.775,-5.553 -22.775,-24.713c-0,-5.457 1.949,-9.92 5.147,-13.416c-0.516,-1.265 -2.231,-6.348 0.488,-13.233c0,0 4.199,-1.344 13.751,5.126c3.988,-1.108 8.266,-1.663 12.518,-1.682c4.245,0.019 8.523,0.574 12.517,1.682c9.546,-6.47 13.736,-5.126 13.736,-5.126c2.728,6.885 1.013,11.968 0.497,13.233c3.204,3.496 5.141,7.959 5.141,13.416c0,19.209 -11.691,23.436 -22.83,24.673c1.795,1.544 3.394,4.595 3.394,9.26c0,6.682 -0.061,12.076 -0.061,13.715c0,1.338 0.899,2.894 3.438,2.406c19.853,-6.627 34.166,-25.354 34.166,-47.438c-0,-27.616 -22.389,-50.002 -50.005,-50.002"/>
+  </g>
+</svg></span></a>
+    
+    <a class="icon-link glyph-link" href="https://discord.gg/XF3CXcMzqD"><i class="icofont-laika chat" title="Chat">&#xeed5;</i></a>
+    
+    <a class="icon-link svg-link" href="https://fosstodon.org/@typelevel"><span class="mastodon" title="Mastodon"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <g class="svg-shape">
+    <path d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z"/>
+  </g>
+</svg></span></a>
+    
+  </div>
+
+  <ul class="nav-list">
+    <li class="level1 nav-leaf"><a href="index.html">Getting started</a></li>
+    <li class="level1 active nav-leaf"><a href="#">Combinators</a></li>
+    <li class="level1 nav-leaf"><a href="mtl-combinators.html">MTL Combinators</a></li>
+    <li class="level1 nav-leaf"><a href="policies.html">Retry policies</a></li>
+    <li class="level1 nav-leaf"><a href="adaptation.html">Adaptation</a></li>
+    <li class="level1 nav-leaf"><a href="migration.html">cats-retry v3 -&gt; v4 Migration Guide</a></li>
+  </ul>
+
+</nav>
+
+    <div id="container">
+
+      
+<nav id="page-nav">
+  <p class="header"><a href="#">Combinators</a></p>
+
+  <ul class="nav-list">
+    <li class="level1 nav-leaf"><a href="#cheat-sheet">Cheat sheet</a></li>
+    <li class="level1 nav-node"><a href="#failures-vs-errors">Failures vs errors</a></li>
+    <li class="level2 nav-leaf"><a href="#unrecoverable-errors">Unrecoverable errors</a></li>
+    <li class="level1 nav-node"><a href="#retryingonfailures"><code>retryingOnFailures</code></a></li>
+    <li class="level2 nav-leaf"><a href="#semantics-1">Semantics</a></li>
+    <li class="level2 nav-leaf"><a href="#example-1">Example</a></li>
+    <li class="level1 nav-node"><a href="#retryingonerrors"><code>retryingOnErrors</code></a></li>
+    <li class="level2 nav-leaf"><a href="#semantics-2">Semantics</a></li>
+    <li class="level2 nav-leaf"><a href="#example-2">Example</a></li>
+    <li class="level1 nav-node"><a href="#retryingonfailuresanderrors"><code>retryingOnFailuresAndErrors</code></a></li>
+    <li class="level2 nav-leaf"><a href="#errororvaluehandler"><code>ErrorOrValueHandler</code></a></li>
+    <li class="level2 nav-leaf"><a href="#semantics-3">Semantics</a></li>
+    <li class="level2 nav-leaf"><a href="#example-3">Example</a></li>
+    <li class="level1 nav-leaf"><a href="#syntactic-sugar">Syntactic sugar</a></li>
+  </ul>
+
+  <p class="footer"></p>
+</nav>
+
+
+      <main class="content">
+
+        <h1 id="combinators" class="title">Combinators</h1>
+        <p>The library offers a few slightly different ways to wrap your operations with
+        retries.</p>
+        
+        <h2 id="cheat-sheet" class="section"><a class="anchor-link left" href="#cheat-sheet"><i class="icofont-laika link">&#xef71;</i></a>Cheat sheet</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Combinator</th>
+              <th>Context bound</th>
+              <th>Handles</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#retryingonfailures"><code>retryingOnFailures</code></a></td>
+              <td>Temporal</td>
+              <td>Failures</td>
+            </tr>
+            <tr>
+              <td><a href="#retryingonerrors"><code>retryingOnErrors</code></a></td>
+              <td>Temporal</td>
+              <td>Errors</td>
+            </tr>
+            <tr>
+              <td><a href="#retryingonfailuresanderrors"><code>retryingOnFailuresAndErrors</code></a></td>
+              <td>Temporal</td>
+              <td>Failures and errors</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>More information on each combinator is provided below.</p>
+        <p>The context bound for all the combinators is Cats Effect <code>Temporal</code>, because we
+        need the ability to sleep between retries. This implies that your effect monad
+        needs to be Cats Effect <code>IO</code> or something similar.</p>
+        
+        <h2 id="failures-vs-errors" class="section"><a class="anchor-link left" href="#failures-vs-errors"><i class="icofont-laika link">&#xef71;</i></a>Failures vs errors</h2>
+        <p>We make a distinction between &quot;failures&quot; and &quot;errors&quot;, which deserves some
+        explanation.</p>
+        <p>An action with type <code>IO[HttpResponse]</code>, when executed, can result in one of
+        three things:</p>
+        <ul>
+          <li><em>Success</em>, meaning it returned an HTTP response that we are happy with, e.g. a
+          200 response</li>
+          <li><em>Failure</em>, meaning it returned an HTTP response but we are not happy with it,
+          e.g. a 404 response</li>
+          <li><em>Error</em>, meaning it raised an exception, e.g. using <code>IO.raiseError(...)</code></li>
+        </ul>
+        <p>cats-retry lets you choose whether you want to retry on failures, on errors, or
+        both.</p>
+        
+        <h3 id="unrecoverable-errors" class="section"><a class="anchor-link left" href="#unrecoverable-errors"><i class="icofont-laika link">&#xef71;</i></a>Unrecoverable errors</h3>
+        <p>Some errors are worth retrying, while others are so serious that it&#39;s not worth
+        retrying.</p>
+        <p>For example, if an HTTP request failed with a 500 response, it&#39;s probably worth
+        retrying, but if the server responded with a <code>401 Unauthorized</code>, it&#39;s probably
+        not. Retrying the same request would just result in another 401 response.</p>
+        <p>When an action raises an error, cats-retry lets you inspect the error and decide
+        whether you want to retry or bail out. See the
+        <a href="#retryingonerrors"><code>retryingOnErrors</code></a> combinator for more details.</p>
+        
+        <h2 id="retryingonfailures" class="section"><a class="anchor-link left" href="#retryingonfailures"><i class="icofont-laika link">&#xef71;</i></a><code>retryingOnFailures</code></h2>
+        <p>To use <code>retryingOnFailures</code>, you pass in a value handler that decides whether
+        you are happy with the result or you want to retry.</p>
+        <p>The API looks like this:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">retryingOnFailures</span><span>[</span><span class="type-name">F</span><span>[</span><span class="identifier">_</span><span>]: </span><span class="type-name">Temporal</span><span>, </span><span class="type-name">A</span><span>](
+    </span><span class="identifier">action</span><span>: </span><span class="type-name">F</span><span>[</span><span class="type-name">A</span><span>]
+)(
+    </span><span class="identifier">policy</span><span>: </span><span class="type-name">RetryPolicy</span><span>[</span><span class="type-name">F</span><span>],
+    </span><span class="identifier">valueHandler</span><span>: </span><span class="type-name">ValueHandler</span><span>[</span><span class="type-name">F</span><span>, </span><span class="type-name">A</span><span>]
+): </span><span class="type-name">F</span><span>[</span><span class="type-name">Either</span><span>[</span><span class="type-name">A</span><span>, </span><span class="type-name">A</span><span>]]</span></code></pre>
+        <p>The inputs are:</p>
+        <ul>
+          <li>the operation that you want to wrap with retries</li>
+          <li>a retry policy, which determines the maximum number of retries and how long to
+          delay after each attempt</li>
+          <li>a handler that decides whether the operation was successful, and does any
+          necessary logging</li>
+        </ul>
+        <p>The return value is one of:</p>
+        <ul>
+          <li>the successful value returned by the final attempt, wrapped in a <code>Right(...)</code>
+          to indicate success</li>
+          <li>the failed value returned by the final attempt before giving up, wrapped in a
+          <code>Left(...)</code> to indicate failure</li>
+          <li>an error raised in <code>F</code>, if either the action or the value handler raised an error</li>
+        </ul>
+        
+        <h3 id="semantics-1" class="section"><a class="anchor-link left" href="#semantics-1"><i class="icofont-laika link">&#xef71;</i></a>Semantics</h3>
+        <p class="default-image-block"><a href="https://mermaid.live/edit#pako:eNp1UstuwjAQ_BXLJ5DgB3KohAptDz1URFya5LCyN8SSY0d-0EZJ_r2ODRREm4N3Z_Y163igTHOkGa2l_mINGEfe96Ui4ctdQIsimmpJ1usnsvtG5h2m-BnMgXEPwqIlaIw2I9nNZlFEMnHV8q6muNQCc0KrKvVA542y5ATS40jeQHGJZnjWynrpSJPwlBqdo_8Nf0zKne5GknvG0NqgLQ4jNuHayzT2ovO2MghwQs2SPrQUrL8q6iL8Q9CGQ-dGEk1x6Dj8bpqSYyTeaGqZ2OTHDq_ihIeg9wWE9AaveuuAkd9rvSnbooR-o3jINv1IIkxJ0X34h_NBV7RF04Lg4RUMM1NS12CLJc2Cy7GGsGxJSzWFVPBO571iNHPG44oa7Y8NzWqQNiAfd90KOBpor2wH6lPrC55-AD8B1nA"><img src="https://mermaid.ink/img/pako:eNp1UstuwjAQ_BXLJ5DgB3KohAptDz1URFya5LCyN8SSY0d-0EZJ_r2ODRREm4N3Z_Y163igTHOkGa2l_mINGEfe96Ui4ctdQIsimmpJ1usnsvtG5h2m-BnMgXEPwqIlaIw2I9nNZlFEMnHV8q6muNQCc0KrKvVA542y5ATS40jeQHGJZnjWynrpSJPwlBqdo_8Nf0zKne5GknvG0NqgLQ4jNuHayzT2ovO2MghwQs2SPrQUrL8q6iL8Q9CGQ-dGEk1x6Dj8bpqSYyTeaGqZ2OTHDq_ihIeg9wWE9AaveuuAkd9rvSnbooR-o3jINv1IIkxJ0X34h_NBV7RF04Lg4RUMM1NS12CLJc2Cy7GGsGxJSzWFVPBO571iNHPG44oa7Y8NzWqQNiAfd90KOBpor2wH6lPrC55-AD8B1nA?type=png" alt="Retry flow for retryingOnFailures"></a></p>
+        
+        <h3 id="example-1" class="section"><a class="anchor-link left" href="#example-1"><i class="icofont-laika link">&#xef71;</i></a>Example</h3>
+        <p>For example, let&#39;s keep rolling a die until we get a six, using <code>IO</code>.</p>
+        <pre><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">effect</span><span>.</span><span class="type-name">IO</span><span>
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">effect</span><span>.</span><span class="identifier">unsafe</span><span>.</span><span class="identifier">implicits</span><span>.</span><span class="identifier">global</span><span>
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">retry</span><span>.*
+
+</span><span class="keyword">import</span><span> </span><span class="identifier">scala</span><span>.</span><span class="identifier">concurrent</span><span>.</span><span class="identifier">duration</span><span>.*
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">loadedDie</span><span> = </span><span class="identifier">util</span><span>.</span><span class="type-name">LoadedDie</span><span>(</span><span class="number-literal">2</span><span>, </span><span class="number-literal">5</span><span>, </span><span class="number-literal">4</span><span>, </span><span class="number-literal">1</span><span>, </span><span class="number-literal">3</span><span>, </span><span class="number-literal">2</span><span>, </span><span class="number-literal">6</span><span>)
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">io</span><span> = </span><span class="identifier">retryingOnFailures</span><span>(</span><span class="identifier">loadedDie</span><span>.</span><span class="identifier">roll</span><span>)(
+  </span><span class="identifier">policy</span><span> = </span><span class="type-name">RetryPolicies</span><span>.</span><span class="identifier">constantDelay</span><span>(</span><span class="number-literal">10</span><span>.</span><span class="identifier">milliseconds</span><span>),
+  </span><span class="identifier">valueHandler</span><span> = (</span><span class="identifier">value</span><span>: </span><span class="type-name">Int</span><span>, </span><span class="identifier">details</span><span>: </span><span class="type-name">RetryDetails</span><span>) =&gt;
+    </span><span class="identifier">value</span><span> </span><span class="keyword">match</span><span>
+      </span><span class="keyword">case</span><span> </span><span class="number-literal">6</span><span> =&gt;
+        </span><span class="type-name">IO</span><span>.</span><span class="identifier">pure</span><span>(</span><span class="type-name">HandlerDecision</span><span>.</span><span class="type-name">Stop</span><span>)   </span><span class="comment">// successful result, stop retrying
+</span><span>      </span><span class="keyword">case</span><span> </span><span class="identifier">failedValue</span><span> =&gt;
+        </span><span class="type-name">IO</span><span>(</span><span class="identifier">println</span><span>(</span><span class="string-literal">s&quot;Rolled a </span><span class="substitution">$failedValue</span><span class="string-literal">, retrying ...&quot;</span><span>))
+          .</span><span class="identifier">as</span><span>(</span><span class="type-name">HandlerDecision</span><span>.</span><span class="type-name">Continue</span><span>) </span><span class="comment">// keep trying, as long as the retry policy allows it
+</span><span>)</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">io</span><span>.</span><span class="identifier">unsafeRunSync</span><span>()
+</span><span class="comment">// Rolled a 2, retrying ...
+// Rolled a 5, retrying ...
+// Rolled a 4, retrying ...
+// Rolled a 1, retrying ...
+// Rolled a 3, retrying ...
+// Rolled a 2, retrying ...
+// res0: Either[Int, Int] = Right(6)</span></code></pre>
+        <p>There is also a helper for lifting a predicate into a <code>ValueHandler</code>:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">io</span><span> = </span><span class="identifier">retryingOnFailures</span><span>(</span><span class="identifier">loadedDie</span><span>.</span><span class="identifier">roll</span><span>)(
+  </span><span class="identifier">policy</span><span> = </span><span class="type-name">RetryPolicies</span><span>.</span><span class="identifier">constantDelay</span><span>(</span><span class="number-literal">10</span><span>.</span><span class="identifier">milliseconds</span><span>),
+  </span><span class="identifier">valueHandler</span><span> = </span><span class="type-name">ResultHandler</span><span>.</span><span class="identifier">retryUntilSuccessful</span><span>(</span><span class="identifier">_</span><span> == </span><span class="number-literal">6</span><span>, </span><span class="identifier">log</span><span> = </span><span class="type-name">ResultHandler</span><span>.</span><span class="identifier">noop</span><span>)
+)</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">io</span><span>.</span><span class="identifier">unsafeRunSync</span><span>()
+</span><span class="comment">// res1: Either[Int, Int] = Right(6)</span></code></pre>
+        
+        <h2 id="retryingonerrors" class="section"><a class="anchor-link left" href="#retryingonerrors"><i class="icofont-laika link">&#xef71;</i></a><code>retryingOnErrors</code></h2>
+        <p>This is useful when you want to retry on some or all errors raised in your
+        effect monad&#39;s error channel.</p>
+        <p>To use <code>retryingOnErrors</code>, you pass in a handler that decides whether a given
+        error is worth retrying.</p>
+        <p>The API looks like this:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">retryingOnErrors</span><span>[</span><span class="type-name">F</span><span>[</span><span class="identifier">_</span><span>]: </span><span class="type-name">Temporal</span><span>, </span><span class="type-name">A</span><span>](
+    </span><span class="identifier">action</span><span>: </span><span class="type-name">F</span><span>[</span><span class="type-name">A</span><span>]
+)(
+    </span><span class="identifier">policy</span><span>: </span><span class="type-name">RetryPolicy</span><span>[</span><span class="type-name">F</span><span>],
+    </span><span class="identifier">errorHandler</span><span>: </span><span class="type-name">ErrorHandler</span><span>[</span><span class="type-name">F</span><span>, </span><span class="type-name">A</span><span>]
+): </span><span class="type-name">F</span><span>[</span><span class="type-name">A</span><span>]</span></code></pre>
+        <p>The inputs are:</p>
+        <ul>
+          <li>the operation that you want to wrap with retries</li>
+          <li>a retry policy, which determines the maximum number of retries and how long to
+          delay after each attempt</li>
+          <li>a handler that decides whether a given error is worth retrying, and does any
+          necessary logging</li>
+        </ul>
+        <p>The return value is either:</p>
+        <ul>
+          <li>the value returned by the action, or</li>
+          <li>
+            an error raised in <code>F</code>, if
+            <ul>
+              <li>the action raised an error that the error handler judged to be unrecoverable</li>
+              <li>the action repeatedly raised errors and we ran out of retries</li>
+              <li>the error handler raised an error</li>
+            </ul>
+          </li>
+        </ul>
+        
+        <h3 id="semantics-2" class="section"><a class="anchor-link left" href="#semantics-2"><i class="icofont-laika link">&#xef71;</i></a>Semantics</h3>
+        <p class="default-image-block"><a href="https://mermaid.live/edit#pako:eNptUU1vwjAM_StRTiDBH-hhEhpoO-wwUXFZy8FKXBopTap8sFWU_740BgYaudjP7_nFTk5cWIm84I2236IFF9jHtjYsnTIkNKty2M_ZcvnCNj8oYkDiL2Aixi2G6IxnR9ARR1ZGIdD7WUV15gk3UZNiP3-wqK5WIIKyZk-WoDx6hs5ZN7J3MFKjO71a46MOrCV8Jp8L-6RvM4U0x1Sk2vXu-54y2P6i_U-mK4My01qfVisx3GboM3wywkpCH0aWQ7XrJfytRuLM5BclS6pSnh3e1BF3jyPdsWvUMKyMTK_rhpFlSKKc3n8VX_AOXQdKpj8-TaKahxY7rHmRUokNpFVqXptzkkIMthyM4EVwERfc2XhoedGA9gnFvMlawcFBd6v2YL6sveLzL-oSyzM"><img src="https://mermaid.ink/img/pako:eNptUU1vwjAM_StRTiDBH-hhEhpoO-wwUXFZy8FKXBopTap8sFWU_740BgYaudjP7_nFTk5cWIm84I2236IFF9jHtjYsnTIkNKty2M_ZcvnCNj8oYkDiL2Aixi2G6IxnR9ARR1ZGIdD7WUV15gk3UZNiP3-wqK5WIIKyZk-WoDx6hs5ZN7J3MFKjO71a46MOrCV8Jp8L-6RvM4U0x1Sk2vXu-54y2P6i_U-mK4My01qfVisx3GboM3wywkpCH0aWQ7XrJfytRuLM5BclS6pSnh3e1BF3jyPdsWvUMKyMTK_rhpFlSKKc3n8VX_AOXQdKpj8-TaKahxY7rHmRUokNpFVqXptzkkIMthyM4EVwERfc2XhoedGA9gnFvMlawcFBd6v2YL6sveLzL-oSyzM?type=png" alt="Retry flow for retryingOnErrors"></a></p>
+        
+        <h3 id="example-2" class="section"><a class="anchor-link left" href="#example-2"><i class="icofont-laika link">&#xef71;</i></a>Example</h3>
+        <p>For example, let&#39;s make a request for a cat gif using our flaky HTTP client,
+        retrying only if we get an <code>IOException</code>.</p>
+        <pre><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">java</span><span>.</span><span class="identifier">io</span><span>.</span><span class="type-name">IOException</span><span>
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">httpClient</span><span> = </span><span class="identifier">util</span><span>.</span><span class="type-name">FlakyHttpClient</span><span>()
+</span><span class="keyword">val</span><span> </span><span class="identifier">flakyRequest</span><span>: </span><span class="type-name">IO</span><span>[</span><span class="type-name">String</span><span>] = </span><span class="identifier">httpClient</span><span>.</span><span class="identifier">getCatGif</span><span>
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">io</span><span> = </span><span class="identifier">retryingOnErrors</span><span>(</span><span class="identifier">flakyRequest</span><span>)(
+  </span><span class="identifier">policy</span><span> = </span><span class="type-name">RetryPolicies</span><span>.</span><span class="identifier">limitRetries</span><span>(</span><span class="number-literal">5</span><span>),
+  </span><span class="identifier">errorHandler</span><span> = (</span><span class="identifier">e</span><span>: </span><span class="type-name">Throwable</span><span>, </span><span class="identifier">retryDetails</span><span>: </span><span class="type-name">RetryDetails</span><span>) =&gt;
+    </span><span class="identifier">e</span><span> </span><span class="keyword">match</span><span>
+      </span><span class="keyword">case</span><span> </span><span class="identifier">_</span><span>: </span><span class="type-name">IOException</span><span> =&gt;
+        </span><span class="type-name">IO</span><span>.</span><span class="identifier">pure</span><span>(</span><span class="type-name">HandlerDecision</span><span>.</span><span class="type-name">Continue</span><span>) </span><span class="comment">// worth retrying
+</span><span>      </span><span class="keyword">case</span><span> </span><span class="identifier">_</span><span> =&gt;
+        </span><span class="type-name">IO</span><span>.</span><span class="identifier">pure</span><span>(</span><span class="type-name">HandlerDecision</span><span>.</span><span class="type-name">Stop</span><span>)     </span><span class="comment">// not worth retrying
+</span><span>)</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">io</span><span>.</span><span class="identifier">unsafeRunSync</span><span>()
+</span><span class="comment">// res2: String = &quot;cute cat gets sleepy and falls asleep&quot;</span></code></pre>
+        <p>There is also a helper for the common case where you want to retry on all errors:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">io</span><span> = </span><span class="identifier">retryingOnErrors</span><span>(</span><span class="identifier">flakyRequest</span><span>)(
+  </span><span class="identifier">policy</span><span> = </span><span class="type-name">RetryPolicies</span><span>.</span><span class="identifier">limitRetries</span><span>(</span><span class="number-literal">5</span><span>),
+  </span><span class="identifier">errorHandler</span><span> = </span><span class="type-name">ResultHandler</span><span>.</span><span class="identifier">retryOnAllErrors</span><span>(</span><span class="identifier">log</span><span> = </span><span class="type-name">ResultHandler</span><span>.</span><span class="identifier">noop</span><span>)
+)</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">io</span><span>.</span><span class="identifier">unsafeRunSync</span><span>()
+</span><span class="comment">// res3: String = &quot;cute cat gets sleepy and falls asleep&quot;</span></code></pre>
+        
+        <h2 id="retryingonfailuresanderrors" class="section"><a class="anchor-link left" href="#retryingonfailuresanderrors"><i class="icofont-laika link">&#xef71;</i></a><code>retryingOnFailuresAndErrors</code></h2>
+        <p>This is a combination of <code>retryingOnFailures</code> and <code>retryingOnErrors</code>. It allows you
+        to specify failure conditions for both the results and errors that can occur.</p>
+        <p>To use <code>retryingOnFailuresAndErrors</code>, you need to pass in a handler that
+        decides whether a given result is a success, a failure, an error that&#39;s worth
+        retrying, or an unrecoverable error.</p>
+        <p>The API looks like this:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">retryingOnFailuresAndErrors</span><span>[</span><span class="type-name">F</span><span>[</span><span class="identifier">_</span><span>]: </span><span class="type-name">Temporal</span><span>, </span><span class="type-name">A</span><span>](
+    </span><span class="identifier">action</span><span>: </span><span class="type-name">F</span><span>[</span><span class="type-name">A</span><span>]
+)(
+    </span><span class="identifier">policy</span><span>: </span><span class="type-name">RetryPolicy</span><span>[</span><span class="type-name">F</span><span>],
+    </span><span class="identifier">errorOrValueHandler</span><span>: </span><span class="type-name">ErrorOrValueHandler</span><span>[</span><span class="type-name">F</span><span>, </span><span class="type-name">A</span><span>]
+): </span><span class="type-name">F</span><span>[</span><span class="type-name">Either</span><span>[</span><span class="type-name">A</span><span>, </span><span class="type-name">A</span><span>]]</span></code></pre>
+        <p>The inputs are:</p>
+        <ul>
+          <li>the operation that you want to wrap with retries</li>
+          <li>a retry policy, which determines the maximum number of retries and how long to
+          delay after each attempt</li>
+          <li>a handler that inspects the action&#39;s return value or error and decides whether
+          to retry, and does any necessary logging</li>
+        </ul>
+        <p>The return value is one of:</p>
+        <ul>
+          <li>the successful value returned by the final attempt, wrapped in a <code>Right(...)</code>
+          to indicate success</li>
+          <li>the failed value returned by the final attempt before giving up, wrapped in a
+          <code>Left(...)</code> to indicate failure</li>
+          <li>
+            an error raised in <code>F</code>, if
+            <ul>
+              <li>the action raised an error that the error handler judged to be unrecoverable</li>
+              <li>the action repeatedly raised errors and we ran out of retries</li>
+              <li>the error handler raised an error</li>
+            </ul>
+          </li>
+        </ul>
+        
+        <h3 id="errororvaluehandler" class="section"><a class="anchor-link left" href="#errororvaluehandler"><i class="icofont-laika link">&#xef71;</i></a><code>ErrorOrValueHandler</code></h3>
+        <p>Note that the behaviour of the <code>ErrorOrValueHandler</code> is quite subtle.</p>
+        <p>The interpretation of its decision (a <code>HandlerDecision</code>) depends on whether the
+        action returned a value or raised an error</p>
+        <p>If the action returned a value, the handler will be given a <code>Right(someValue)</code>
+        to inspect.</p>
+        <ul>
+          <li>If the handler decides the result of the action was successful, it should
+          return <code>Stop</code>, meaning there is no need to keep retrying. cats-retry will stop
+          retrying, and return the successful result.</li>
+          <li>On the other hand, if the handler decides that action was <em>not</em> successful, it
+          should return <code>Continue</code>, meaning the action has not succeeded yet so we should
+          keep retrying. cats-retry will then consult the retry policy. If the policy
+          agrees to keep retrying, cats-retry will do so. Otherwise it will return the
+          failed value.</li>
+        </ul>
+        <p>If the action raised an error, the handler will be given a <code>Left(someThrowable)</code>
+        to inspect.</p>
+        <ul>
+          <li>If the handler decides the error is worth retrying, it should return
+          <code>Continue</code>. cats-retry will then consult the retry policy. If the policy agrees
+          to keep retrying, cats-retry will do so. Otherwise it will re-raise the error.</li>
+          <li>If the handler decides the error is <em>not</em> worth retrying, it should return
+          <code>Stop</code>. cats-retry will re-raise the error.</li>
+        </ul>
+        
+        <h3 id="semantics-3" class="section"><a class="anchor-link left" href="#semantics-3"><i class="icofont-laika link">&#xef71;</i></a>Semantics</h3>
+        <p class="default-image-block"><a href="https://mermaid.live/edit#pako:eNqVU8tugzAQ_BXLp0RKfoBDpahJ20OlVkHpoZCDhZdgydjIj7Qo5N9rbIIgCZHKxcx4ZtfL4BPOJAUc4ZzLn6wgyqD3bSqQe2Lj0Czxy36OlssntPmFzBoI-x1oN5otGKuERkfCLTToq13eiKAc1OlZCm25QUXA5-AeSnyJ2MiqQbHNMtB6loSKSAecWx5q7-cTdtfFMNE2_5ScZfWHeCGMWwV9_8rzU-1XlFSmQX7pvcmuosSNSDLDpNgH61jiv8tVy6C7In2XV3aEnRuz4_oxc4eBjke8518DJ_VKUGdTdYM8nBhoS5gGjUApqRq0aRfXriUDd2nTxZhc4uxmnarxONWh5H-nuDaG38HTE4rbxL3kft437nHefvtR2l4wynpwtBE1yvmhaDpM_zq8cXiBS1AlYdRd1VMrSrEpoIQUR-6VQk7cyClOxdlJiTUyrkWGI6MsLLCS9lDgKCdcO2T9lGtGDoqUPVsR8S3lBZ__AAneb50"><img src="https://mermaid.ink/img/pako:eNqVU8tugzAQ_BXLp0RKfoBDpahJ20OlVkHpoZCDhZdgydjIj7Qo5N9rbIIgCZHKxcx4ZtfL4BPOJAUc4ZzLn6wgyqD3bSqQe2Lj0Czxy36OlssntPmFzBoI-x1oN5otGKuERkfCLTToq13eiKAc1OlZCm25QUXA5-AeSnyJ2MiqQbHNMtB6loSKSAecWx5q7-cTdtfFMNE2_5ScZfWHeCGMWwV9_8rzU-1XlFSmQX7pvcmuosSNSDLDpNgH61jiv8tVy6C7In2XV3aEnRuz4_oxc4eBjke8518DJ_VKUGdTdYM8nBhoS5gGjUApqRq0aRfXriUDd2nTxZhc4uxmnarxONWh5H-nuDaG38HTE4rbxL3kft437nHefvtR2l4wynpwtBE1yvmhaDpM_zq8cXiBS1AlYdRd1VMrSrEpoIQUR-6VQk7cyClOxdlJiTUyrkWGI6MsLLCS9lDgKCdcO2T9lGtGDoqUPVsR8S3lBZ__AAneb50?type=png" alt="Retry flow for retryingOnFailuresAndErrors"></a></p>
+        
+        <h3 id="example-3" class="section"><a class="anchor-link left" href="#example-3"><i class="icofont-laika link">&#xef71;</i></a>Example</h3>
+        <p>For example, let&#39;s make a request to an API to retrieve details for a record, which we will only retry if:</p>
+        <ul>
+          <li>A timeout exception occurs</li>
+          <li>The record&#39;s details are incomplete pending future operations</li>
+        </ul>
+        <pre><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">java</span><span>.</span><span class="identifier">util</span><span>.</span><span class="identifier">concurrent</span><span>.</span><span class="type-name">TimeoutException</span><span>
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">httpClient</span><span> = </span><span class="identifier">util</span><span>.</span><span class="type-name">FlakyHttpClient</span><span>()
+</span><span class="keyword">val</span><span> </span><span class="identifier">flakyRequest</span><span>: </span><span class="type-name">IO</span><span>[</span><span class="type-name">String</span><span>] = </span><span class="identifier">httpClient</span><span>.</span><span class="identifier">getRecordDetails</span><span>(</span><span class="string-literal">&quot;foo&quot;</span><span>)
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">errorOrValueHandler</span><span>: </span><span class="type-name">ErrorOrValueHandler</span><span>[</span><span class="type-name">IO</span><span>, </span><span class="type-name">String</span><span>] =
+  (</span><span class="identifier">result</span><span>: </span><span class="type-name">Either</span><span>[</span><span class="type-name">Throwable</span><span>, </span><span class="type-name">String</span><span>], </span><span class="identifier">retryDetails</span><span>: </span><span class="type-name">RetryDetails</span><span>) =&gt;
+    </span><span class="identifier">result</span><span> </span><span class="keyword">match</span><span>
+      </span><span class="keyword">case</span><span> </span><span class="type-name">Left</span><span>(</span><span class="identifier">_</span><span>: </span><span class="type-name">TimeoutException</span><span>) =&gt;
+        </span><span class="type-name">IO</span><span>.</span><span class="identifier">pure</span><span>(</span><span class="type-name">HandlerDecision</span><span>.</span><span class="type-name">Continue</span><span>) </span><span class="comment">// worth retrying
+</span><span>      </span><span class="keyword">case</span><span> </span><span class="type-name">Left</span><span>(</span><span class="identifier">_</span><span>) =&gt;
+        </span><span class="type-name">IO</span><span>.</span><span class="identifier">pure</span><span>(</span><span class="type-name">HandlerDecision</span><span>.</span><span class="type-name">Stop</span><span>)     </span><span class="comment">// not worth retrying
+</span><span>      </span><span class="keyword">case</span><span> </span><span class="type-name">Right</span><span>(</span><span class="string-literal">&quot;pending&quot;</span><span>) =&gt;
+        </span><span class="type-name">IO</span><span>.</span><span class="identifier">pure</span><span>(</span><span class="type-name">HandlerDecision</span><span>.</span><span class="type-name">Continue</span><span>) </span><span class="comment">// failure, retry
+</span><span>      </span><span class="keyword">case</span><span> </span><span class="type-name">Right</span><span>(</span><span class="identifier">_</span><span>) =&gt;
+        </span><span class="type-name">IO</span><span>.</span><span class="identifier">pure</span><span>(</span><span class="type-name">HandlerDecision</span><span>.</span><span class="type-name">Stop</span><span>)     </span><span class="comment">// success
+</span><span>
+</span><span class="keyword">val</span><span> </span><span class="identifier">io</span><span> = </span><span class="identifier">retryingOnFailuresAndErrors</span><span>(</span><span class="identifier">flakyRequest</span><span>)(
+  </span><span class="identifier">policy</span><span> = </span><span class="type-name">RetryPolicies</span><span>.</span><span class="identifier">limitRetries</span><span>(</span><span class="number-literal">5</span><span>),
+  </span><span class="identifier">errorOrValueHandler</span><span> = </span><span class="identifier">errorOrValueHandler</span><span>
+)</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">io</span><span>.</span><span class="identifier">unsafeRunSync</span><span>()
+</span><span class="comment">// res4: Either[String, String] = Right(&quot;got some sweet details&quot;)</span></code></pre>
+        
+        <h2 id="syntactic-sugar" class="section"><a class="anchor-link left" href="#syntactic-sugar"><i class="icofont-laika link">&#xef71;</i></a>Syntactic sugar</h2>
+        <p>The cats-retry API is also available as extension methods.</p>
+        <p>You need to opt into this using an import:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">retry</span><span>.</span><span class="identifier">syntax</span><span>.*</span></code></pre>
+        <p>Examples:</p>
+        <pre><code class="nohighlight"><span class="comment">// To retry until you get a value you like
+</span><span class="identifier">loadedDie</span><span>.</span><span class="identifier">roll</span><span>.</span><span class="identifier">retryingOnFailures</span><span>(
+  </span><span class="identifier">policy</span><span> = </span><span class="type-name">RetryPolicies</span><span>.</span><span class="identifier">limitRetries</span><span>(</span><span class="number-literal">2</span><span>),
+  </span><span class="identifier">valueHandler</span><span> = </span><span class="type-name">ResultHandler</span><span>.</span><span class="identifier">retryUntilSuccessful</span><span>(</span><span class="identifier">_</span><span> == </span><span class="number-literal">6</span><span>, </span><span class="identifier">log</span><span> = </span><span class="type-name">ResultHandler</span><span>.</span><span class="identifier">noop</span><span>)
+)
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">httpClient</span><span> = </span><span class="identifier">util</span><span>.</span><span class="type-name">FlakyHttpClient</span><span>()
+
+</span><span class="comment">// To retry on some or all errors
+</span><span class="identifier">httpClient</span><span>.</span><span class="identifier">getCatGif</span><span>.</span><span class="identifier">retryingOnErrors</span><span>(
+  </span><span class="identifier">policy</span><span> = </span><span class="type-name">RetryPolicies</span><span>.</span><span class="identifier">limitRetries</span><span>(</span><span class="number-literal">2</span><span>),
+  </span><span class="identifier">errorHandler</span><span> = </span><span class="type-name">ResultHandler</span><span>.</span><span class="identifier">retryOnAllErrors</span><span>(</span><span class="identifier">log</span><span> = </span><span class="type-name">ResultHandler</span><span>.</span><span class="identifier">noop</span><span>)
+)
+
+</span><span class="comment">// To retry on failures and some or all errors
+</span><span class="identifier">httpClient</span><span>.</span><span class="identifier">getRecordDetails</span><span>(</span><span class="string-literal">&quot;foo&quot;</span><span>).</span><span class="identifier">retryingOnFailuresAndErrors</span><span>(
+  </span><span class="identifier">policy</span><span> = </span><span class="type-name">RetryPolicies</span><span>.</span><span class="identifier">limitRetries</span><span>(</span><span class="number-literal">2</span><span>),
+  </span><span class="identifier">errorOrValueHandler</span><span> = </span><span class="identifier">errorOrValueHandler</span><span>
+)</span></code></pre>
+
+        
+<hr class="footer-rule"/>
+<footer>
+  cats-retry is a <a href="https://typelevel.org/">Typelevel</a> project distributed under the <a href="https://www.apache.org/licenses/LICENSE-2.0.txt">Apache-2.0</a> license.
+</footer>
+
+
+      </main>
+
+    </div>
+
+  </body>
+
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+  <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="generator" content="Typelevel Laika + Helium Theme" />
+  <title>MTL Combinators</title>
+  
+  <meta name="author" content="Chris Birchall"/>
+  
+  <meta name="author" content="Luka Jacobowitz"/>
+  
+  <meta name="author" content="Alejandro Torres"/>
+  
+  <meta name="author" content="Cristian Cantarero Dávila"/>
+  
+  
+  <meta name="description" content="cats-retry"/>
+  
+  
+  
+  <link rel="icon" sizes="32x32" type="image/png" href="https://typelevel.org/img/favicon.png"/>
+  
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700">
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Fira+Mono:500">
+  
+  <link rel="stylesheet" type="text/css" href="helium/site/icofont.min.css" />
+    <link rel="stylesheet" type="text/css" href="helium/site/laika-helium.css" />
+  <script src="helium/site/laika-helium.js"></script>
+  
+  
+  <script> /* for avoiding page load transitions */ </script>
+</head>
+
+  <body>
+
+    <header id="top-bar" class="light-default dark-default">
+
+  <div class="row">
+    <a id="nav-icon">
+      <i class="icofont-laika navigationMenu" title="Navigation">&#xefa2;</i>
+    </a>
+    
+    
+  </div>
+
+  <a class="image-link" href="https://typelevel.org"><img src="https://typelevel.org/img/logo.svg"></a>
+
+  <div class="row links">
+    
+    <a class="icon-link svg-link" href="https://github.com/typelevel/cats-retry"><span class="github" title="Source Code"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+  <g class="svg-shape">
+    <path d="M49.995,1c-27.609,-0 -49.995,22.386 -49.995,50.002c-0,22.09 14.325,40.83 34.194,47.444c2.501,0.458 3.413,-1.086 3.413,-2.412c0,-1.185 -0.043,-4.331 -0.067,-8.503c-13.908,3.021 -16.843,-6.704 -16.843,-6.704c-2.274,-5.773 -5.552,-7.311 -5.552,-7.311c-4.54,-3.103 0.344,-3.042 0.344,-3.042c5.018,0.356 7.658,5.154 7.658,5.154c4.46,7.64 11.704,5.433 14.552,4.156c0.454,-3.232 1.744,-5.436 3.174,-6.685c-11.102,-1.262 -22.775,-5.553 -22.775,-24.713c-0,-5.457 1.949,-9.92 5.147,-13.416c-0.516,-1.265 -2.231,-6.348 0.488,-13.233c0,0 4.199,-1.344 13.751,5.126c3.988,-1.108 8.266,-1.663 12.518,-1.682c4.245,0.019 8.523,0.574 12.517,1.682c9.546,-6.47 13.736,-5.126 13.736,-5.126c2.728,6.885 1.013,11.968 0.497,13.233c3.204,3.496 5.141,7.959 5.141,13.416c0,19.209 -11.691,23.436 -22.83,24.673c1.795,1.544 3.394,4.595 3.394,9.26c0,6.682 -0.061,12.076 -0.061,13.715c0,1.338 0.899,2.894 3.438,2.406c19.853,-6.627 34.166,-25.354 34.166,-47.438c-0,-27.616 -22.389,-50.002 -50.005,-50.002"/>
+  </g>
+</svg></span></a>
+    
+    <a class="icon-link glyph-link" href="https://discord.gg/XF3CXcMzqD"><i class="icofont-laika chat" title="Chat">&#xeed5;</i></a>
+    
+    <a class="icon-link svg-link" href="https://fosstodon.org/@typelevel"><span class="mastodon" title="Mastodon"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <g class="svg-shape">
+    <path d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z"/>
+  </g>
+</svg></span></a>
+    
+  </div>  
+
+</header>
+    
+    <nav id="sidebar">
+
+  <div class="row">
+    
+    <a class="icon-link svg-link" href="https://github.com/typelevel/cats-retry"><span class="github" title="Source Code"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+  <g class="svg-shape">
+    <path d="M49.995,1c-27.609,-0 -49.995,22.386 -49.995,50.002c-0,22.09 14.325,40.83 34.194,47.444c2.501,0.458 3.413,-1.086 3.413,-2.412c0,-1.185 -0.043,-4.331 -0.067,-8.503c-13.908,3.021 -16.843,-6.704 -16.843,-6.704c-2.274,-5.773 -5.552,-7.311 -5.552,-7.311c-4.54,-3.103 0.344,-3.042 0.344,-3.042c5.018,0.356 7.658,5.154 7.658,5.154c4.46,7.64 11.704,5.433 14.552,4.156c0.454,-3.232 1.744,-5.436 3.174,-6.685c-11.102,-1.262 -22.775,-5.553 -22.775,-24.713c-0,-5.457 1.949,-9.92 5.147,-13.416c-0.516,-1.265 -2.231,-6.348 0.488,-13.233c0,0 4.199,-1.344 13.751,5.126c3.988,-1.108 8.266,-1.663 12.518,-1.682c4.245,0.019 8.523,0.574 12.517,1.682c9.546,-6.47 13.736,-5.126 13.736,-5.126c2.728,6.885 1.013,11.968 0.497,13.233c3.204,3.496 5.141,7.959 5.141,13.416c0,19.209 -11.691,23.436 -22.83,24.673c1.795,1.544 3.394,4.595 3.394,9.26c0,6.682 -0.061,12.076 -0.061,13.715c0,1.338 0.899,2.894 3.438,2.406c19.853,-6.627 34.166,-25.354 34.166,-47.438c-0,-27.616 -22.389,-50.002 -50.005,-50.002"/>
+  </g>
+</svg></span></a>
+    
+    <a class="icon-link glyph-link" href="https://discord.gg/XF3CXcMzqD"><i class="icofont-laika chat" title="Chat">&#xeed5;</i></a>
+    
+    <a class="icon-link svg-link" href="https://fosstodon.org/@typelevel"><span class="mastodon" title="Mastodon"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <g class="svg-shape">
+    <path d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z"/>
+  </g>
+</svg></span></a>
+    
+  </div>
+
+  <ul class="nav-list">
+    <li class="level1 nav-leaf"><a href="index.html">Getting started</a></li>
+    <li class="level1 nav-leaf"><a href="combinators.html">Combinators</a></li>
+    <li class="level1 active nav-leaf"><a href="#">MTL Combinators</a></li>
+    <li class="level1 nav-leaf"><a href="policies.html">Retry policies</a></li>
+    <li class="level1 nav-leaf"><a href="adaptation.html">Adaptation</a></li>
+    <li class="level1 nav-leaf"><a href="migration.html">cats-retry v3 -&gt; v4 Migration Guide</a></li>
+  </ul>
+
+</nav>
+
+    <div id="container">
+
+      
+<nav id="page-nav">
+  <p class="header"><a href="#">MTL Combinators</a></p>
+
+  <ul class="nav-list">
+    <li class="level1 nav-leaf"><a href="#installation">Installation</a></li>
+    <li class="level1 nav-leaf"><a href="#interaction-with-cats-retry-core-combinators">Interaction with cats-retry core combinators</a></li>
+    <li class="level1 nav-leaf"><a href="#retryingonerrors"><code>retryingOnErrors</code></a></li>
+    <li class="level1 nav-leaf"><a href="#syntactic-sugar">Syntactic sugar</a></li>
+  </ul>
+
+  <p class="footer"></p>
+</nav>
+
+
+      <main class="content">
+
+        <h1 id="mtl-combinators" class="title">MTL Combinators</h1>
+        <p>The <code>cats-retry-mtl</code> module provides two additional retry methods that operating
+        with errors produced by <code>Handle</code> from
+        <a href="https://github.com/typelevel/cats-mtl">cats-mtl</a>.</p>
+        
+        <h2 id="installation" class="section"><a class="anchor-link left" href="#installation"><i class="icofont-laika link">&#xef71;</i></a>Installation</h2>
+        <p>To use <code>cats-retry-mtl</code>, add the following dependency to your <code>build.sbt</code>:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">libraryDependencies</span><span> += </span><span class="string-literal">&quot;org.typelevel&quot;</span><span> %% </span><span class="string-literal">&quot;cats-retry-mtl&quot;</span><span> % </span><span class="string-literal">&quot;5.0.1&quot;</span></code></pre>
+        
+        <h2 id="interaction-with-cats-retry-core-combinators" class="section"><a class="anchor-link left" href="#interaction-with-cats-retry-core-combinators"><i class="icofont-laika link">&#xef71;</i></a>Interaction with cats-retry core combinators</h2>
+        <p>MTL retry works independently from <code>cats.retry.retryingOnErrors</code>. The
+        <code>cats.retry.mtl.retryingOnErrors</code> combinator evaluates retry exclusively on errors
+        produced by <code>Handle</code>. Thus errors produced in the effect monad&#39;s error channel
+        are not taken into account and retry is not triggered.</p>
+        <p>If you want to retry in case of any error, you can chain the methods:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">action</span><span>
+  .</span><span class="identifier">retryingOnErrors</span><span>(</span><span class="identifier">policy</span><span>, </span><span class="identifier">exceptionHandler</span><span>)
+  .</span><span class="identifier">retryingOnMtlErrors</span><span>[</span><span class="type-name">AppError</span><span>](</span><span class="identifier">policy</span><span>, </span><span class="identifier">mtlErrorHandler</span><span>)</span></code></pre>
+        
+        <h2 id="retryingonerrors" class="section"><a class="anchor-link left" href="#retryingonerrors"><i class="icofont-laika link">&#xef71;</i></a><code>retryingOnErrors</code></h2>
+        <p>This is useful when you are working with a <code>Handle[M, E]</code> and you want to retry
+        on some or all errors.</p>
+        <p>To use <code>retryingOnErrors</code>, you need to pass in a predicate that decides
+        whether a given error is worth retrying.</p>
+        <p>The API looks like this:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">retryingOnErrors</span><span>[</span><span class="type-name">F</span><span>[</span><span class="identifier">_</span><span>]: </span><span class="type-name">Temporal</span><span>, </span><span class="type-name">A</span><span>, </span><span class="type-name">E</span><span>: </span><span class="type-name">Handle</span><span>[</span><span class="type-name">F</span><span>, *]](
+    </span><span class="identifier">action</span><span>: </span><span class="type-name">F</span><span>[</span><span class="type-name">A</span><span>]
+)(
+    </span><span class="identifier">policy</span><span>: </span><span class="type-name">RetryPolicy</span><span>[</span><span class="type-name">F</span><span>],
+    </span><span class="identifier">errorHandler</span><span>: </span><span class="type-name">ResultHandler</span><span>[</span><span class="type-name">F</span><span>, </span><span class="type-name">E</span><span>, </span><span class="type-name">A</span><span>]
+): </span><span class="type-name">F</span><span>[</span><span class="type-name">A</span><span>]</span></code></pre>
+        <p>The inputs are:</p>
+        <ul>
+          <li>the operation that you want to wrap with retries</li>
+          <li>a retry policy, which determines the maximum number of retries and how long to
+          delay after each attempt</li>
+          <li>an error that decides whether a given error is worth retrying, and does any
+          necessary logging</li>
+        </ul>
+        <p>Example:</p>
+        <pre><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">retry</span><span>.{</span><span class="type-name">HandlerDecision</span><span>, </span><span class="type-name">ResultHandler</span><span>, </span><span class="type-name">RetryDetails</span><span>, </span><span class="type-name">RetryPolicies</span><span>}
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">data</span><span>.</span><span class="type-name">EitherT</span><span>
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">effect</span><span>.{</span><span class="type-name">Sync</span><span>, </span><span class="type-name">IO</span><span>}
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">mtl</span><span>.</span><span class="type-name">Handle</span><span>
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">syntax</span><span>.</span><span class="identifier">all</span><span>.*
+</span><span class="keyword">import</span><span> </span><span class="identifier">scala</span><span>.</span><span class="identifier">concurrent</span><span>.</span><span class="identifier">duration</span><span>.*
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">effect</span><span>.</span><span class="identifier">unsafe</span><span>.</span><span class="identifier">implicits</span><span>.</span><span class="identifier">global</span><span>
+
+</span><span class="keyword">type</span><span> </span><span class="type-name">Effect</span><span>[</span><span class="type-name">A</span><span>] = </span><span class="type-name">EitherT</span><span>[</span><span class="type-name">IO</span><span>, </span><span class="type-name">AppError</span><span>, </span><span class="type-name">A</span><span>]
+
+</span><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">AppError</span><span>(</span><span class="identifier">reason</span><span>: </span><span class="type-name">String</span><span>)
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">failingOperation</span><span>[</span><span class="type-name">F</span><span>[</span><span class="identifier">_</span><span>]: [</span><span class="type-name">M</span><span>[</span><span class="identifier">_</span><span>]] =&gt;&gt; </span><span class="type-name">Handle</span><span>[</span><span class="type-name">M</span><span>, </span><span class="type-name">AppError</span><span>]]: </span><span class="type-name">F</span><span>[</span><span class="type-name">Unit</span><span>] =
+  </span><span class="type-name">Handle</span><span>[</span><span class="type-name">F</span><span>, </span><span class="type-name">AppError</span><span>].</span><span class="identifier">raise</span><span>(</span><span class="type-name">AppError</span><span>(</span><span class="string-literal">&quot;Boom!&quot;</span><span>))
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">logError</span><span>[</span><span class="type-name">F</span><span>[</span><span class="identifier">_</span><span>]: </span><span class="type-name">Sync</span><span>](</span><span class="identifier">error</span><span>: </span><span class="type-name">AppError</span><span>, </span><span class="identifier">details</span><span>: </span><span class="type-name">RetryDetails</span><span>): </span><span class="type-name">F</span><span>[</span><span class="type-name">Unit</span><span>] =
+  </span><span class="type-name">Sync</span><span>[</span><span class="type-name">F</span><span>].</span><span class="identifier">delay</span><span>(</span><span class="identifier">println</span><span>(</span><span class="string-literal">s&quot;Raised error </span><span class="substitution">$error</span><span class="string-literal">. Details </span><span class="substitution">$details</span><span class="string-literal">&quot;</span><span>))
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">effect</span><span> = </span><span class="identifier">cats</span><span>.</span><span class="identifier">retry</span><span>.</span><span class="identifier">mtl</span><span>.</span><span class="identifier">retryingOnErrors</span><span>(</span><span class="identifier">failingOperation</span><span>[</span><span class="type-name">Effect</span><span>])(
+  </span><span class="identifier">policy</span><span> = </span><span class="type-name">RetryPolicies</span><span>.</span><span class="identifier">limitRetries</span><span>[</span><span class="type-name">Effect</span><span>](</span><span class="number-literal">2</span><span>),
+  </span><span class="identifier">errorHandler</span><span> = (</span><span class="identifier">error</span><span>: </span><span class="type-name">AppError</span><span>, </span><span class="identifier">details</span><span>: </span><span class="type-name">RetryDetails</span><span>) =&gt;
+    </span><span class="identifier">logError</span><span>[</span><span class="type-name">Effect</span><span>](</span><span class="identifier">error</span><span>, </span><span class="identifier">details</span><span>).</span><span class="identifier">as</span><span>(
+      </span><span class="keyword">if</span><span> </span><span class="identifier">error</span><span>.</span><span class="identifier">reason</span><span>.</span><span class="identifier">contains</span><span>(</span><span class="string-literal">&quot;Boom!&quot;</span><span>) </span><span class="keyword">then</span><span> </span><span class="type-name">HandlerDecision</span><span>.</span><span class="type-name">Continue</span><span> </span><span class="keyword">else</span><span>
+</span><span class="type-name">HandlerDecision</span><span>.</span><span class="type-name">Stop</span><span>
+    )
+)</span></code></pre>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">effect</span><span>
+  .</span><span class="identifier">value</span><span>
+  .</span><span class="identifier">unsafeRunTimed</span><span>(</span><span class="number-literal">1</span><span>.</span><span class="identifier">second</span><span>)
+</span><span class="comment">// Raised error AppError(Boom!). Details RetryDetails(0,0 days,DelayAndRetry(0 days))
+// Raised error AppError(Boom!). Details RetryDetails(1,0 days,DelayAndRetry(0 days))
+// Raised error AppError(Boom!). Details RetryDetails(2,0 days,GiveUp)
+// res0: Option[Either[AppError, Unit]] = Some(Left(AppError(&quot;Boom!&quot;)))</span></code></pre>
+        
+        <h2 id="syntactic-sugar" class="section"><a class="anchor-link left" href="#syntactic-sugar"><i class="icofont-laika link">&#xef71;</i></a>Syntactic sugar</h2>
+        <p>The cats-retry-mtl API is also available as an extension method.</p>
+        <p>You need to opt into this using an import:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">retry</span><span>.</span><span class="identifier">mtl</span><span>.</span><span class="identifier">syntax</span><span>.*</span></code></pre>
+        <p>Here&#39;s an example showing how extension methods from both the core module and
+        the MTL module can be used in combination:</p>
+        <pre><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">retry</span><span>.*
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">data</span><span>.</span><span class="type-name">EitherT</span><span>
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">effect</span><span>.{</span><span class="type-name">Async</span><span>, </span><span class="type-name">LiftIO</span><span>, </span><span class="type-name">IO</span><span>}
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">syntax</span><span>.</span><span class="identifier">all</span><span>.*
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">mtl</span><span>.</span><span class="type-name">Handle</span><span>
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">retry</span><span>.</span><span class="identifier">mtl</span><span>.</span><span class="identifier">syntax</span><span>.*
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">retry</span><span>.</span><span class="identifier">syntax</span><span>.*
+</span><span class="keyword">import</span><span> </span><span class="identifier">scala</span><span>.</span><span class="identifier">concurrent</span><span>.</span><span class="identifier">duration</span><span>.*
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">effect</span><span>.</span><span class="identifier">unsafe</span><span>.</span><span class="identifier">implicits</span><span>.</span><span class="identifier">global</span><span>
+
+</span><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">AppError</span><span>(</span><span class="identifier">reason</span><span>: </span><span class="type-name">String</span><span>)
+
+</span><span class="keyword">class</span><span> </span><span class="type-name">Service</span><span>[</span><span class="type-name">F</span><span>[</span><span class="identifier">_</span><span>]](</span><span class="identifier">client</span><span>: </span><span class="identifier">util</span><span>.</span><span class="type-name">FlakyHttpClient</span><span>)(</span><span class="keyword">implicit</span><span> </span><span class="type-name">F</span><span>: </span><span class="type-name">Async</span><span>[</span><span class="type-name">F</span><span>], </span><span class="type-name">L</span><span>: </span><span class="type-name">LiftIO</span><span>[</span><span class="type-name">F</span><span>], </span><span class="type-name">AH</span><span>: </span><span class="type-name">Handle</span><span>[</span><span class="type-name">F</span><span>, </span><span class="type-name">AppError</span><span>]) {
+
+  </span><span class="comment">// evaluates retry exclusively on errors produced by Handle
+</span><span>  </span><span class="keyword">def</span><span> </span><span class="declaration-name">findCoolCatGifRetryMtl</span><span>(</span><span class="identifier">policy</span><span>: </span><span class="type-name">RetryPolicy</span><span>[</span><span class="type-name">F</span><span>, </span><span class="type-name">Any</span><span>]): </span><span class="type-name">F</span><span>[</span><span class="type-name">String</span><span>] =
+    </span><span class="identifier">findCoolCatGif</span><span>.</span><span class="identifier">retryingOnMtlErrors</span><span>[</span><span class="type-name">AppError</span><span>](</span><span class="identifier">policy</span><span>, </span><span class="identifier">logAndRetryOnAllMtlErrors</span><span>)
+
+  </span><span class="comment">// evaluates retry on errors produced by MonadError and Handle
+</span><span>  </span><span class="keyword">def</span><span> </span><span class="declaration-name">findCoolCatGifRetryAll</span><span>(</span><span class="identifier">policy</span><span>: </span><span class="type-name">RetryPolicy</span><span>[</span><span class="type-name">F</span><span>, </span><span class="type-name">Any</span><span>]): </span><span class="type-name">F</span><span>[</span><span class="type-name">String</span><span>] =
+    </span><span class="identifier">findCoolCatGif</span><span>
+      .</span><span class="identifier">retryingOnErrors</span><span>(</span><span class="identifier">policy</span><span>, </span><span class="identifier">logAndRetryOnAllErrors</span><span>)
+      .</span><span class="identifier">retryingOnMtlErrors</span><span>[</span><span class="type-name">AppError</span><span>](</span><span class="identifier">policy</span><span>, </span><span class="identifier">logAndRetryOnAllMtlErrors</span><span>)
+
+  </span><span class="keyword">private</span><span> </span><span class="keyword">def</span><span> </span><span class="declaration-name">findCoolCatGif</span><span>: </span><span class="type-name">F</span><span>[</span><span class="type-name">String</span><span>] =
+    </span><span class="keyword">for</span><span> {
+      </span><span class="identifier">gif</span><span> &lt;- </span><span class="type-name">L</span><span>.</span><span class="identifier">liftIO</span><span>(</span><span class="identifier">client</span><span>.</span><span class="identifier">getCatGif</span><span>)
+      </span><span class="identifier">_</span><span> &lt;- </span><span class="identifier">isCoolGif</span><span>(</span><span class="identifier">gif</span><span>)
+    } </span><span class="keyword">yield</span><span> </span><span class="identifier">gif</span><span>
+
+  </span><span class="keyword">private</span><span> </span><span class="keyword">def</span><span> </span><span class="declaration-name">isCoolGif</span><span>(</span><span class="identifier">string</span><span>: </span><span class="type-name">String</span><span>): </span><span class="type-name">F</span><span>[</span><span class="type-name">Unit</span><span>] =
+    </span><span class="keyword">if</span><span> (</span><span class="identifier">string</span><span>.</span><span class="identifier">contains</span><span>(</span><span class="string-literal">&quot;cool&quot;</span><span>)) </span><span class="type-name">F</span><span>.</span><span class="identifier">unit</span><span>
+    </span><span class="keyword">else</span><span> </span><span class="type-name">AH</span><span>.</span><span class="identifier">raise</span><span>(</span><span class="type-name">AppError</span><span>(</span><span class="string-literal">&quot;Gif is not cool&quot;</span><span>))
+
+  </span><span class="keyword">private</span><span> </span><span class="keyword">def</span><span> </span><span class="declaration-name">logError</span><span>(</span><span class="identifier">error</span><span>: </span><span class="type-name">Throwable</span><span>, </span><span class="identifier">details</span><span>: </span><span class="type-name">RetryDetails</span><span>): </span><span class="type-name">F</span><span>[</span><span class="type-name">Unit</span><span>] =
+    </span><span class="type-name">F</span><span>.</span><span class="identifier">delay</span><span>(</span><span class="identifier">println</span><span>(</span><span class="string-literal">s&quot;Raised error </span><span class="substitution">$error</span><span class="string-literal">. Details </span><span class="substitution">$details</span><span class="string-literal">&quot;</span><span>))
+
+  </span><span class="keyword">private</span><span> </span><span class="keyword">def</span><span> </span><span class="declaration-name">logMtlError</span><span>(</span><span class="identifier">error</span><span>: </span><span class="type-name">AppError</span><span>, </span><span class="identifier">details</span><span>: </span><span class="type-name">RetryDetails</span><span>): </span><span class="type-name">F</span><span>[</span><span class="type-name">Unit</span><span>] =
+    </span><span class="type-name">F</span><span>.</span><span class="identifier">delay</span><span>(</span><span class="identifier">println</span><span>(</span><span class="string-literal">s&quot;Raised MTL error </span><span class="substitution">$error</span><span class="string-literal">. Details </span><span class="substitution">$details</span><span class="string-literal">&quot;</span><span>))
+
+  </span><span class="keyword">private</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">logAndRetryOnAllErrors</span><span>: </span><span class="type-name">ErrorHandler</span><span>[</span><span class="type-name">F</span><span>, </span><span class="type-name">String</span><span>] =
+    (</span><span class="identifier">error</span><span>: </span><span class="type-name">Throwable</span><span>, </span><span class="identifier">details</span><span>: </span><span class="type-name">RetryDetails</span><span>) =&gt;
+      </span><span class="identifier">logError</span><span>(</span><span class="identifier">error</span><span>, </span><span class="identifier">details</span><span>).</span><span class="identifier">as</span><span>(</span><span class="type-name">HandlerDecision</span><span>.</span><span class="type-name">Continue</span><span>)
+
+  </span><span class="keyword">private</span><span> </span><span class="keyword">val</span><span> </span><span class="identifier">logAndRetryOnAllMtlErrors</span><span>: </span><span class="type-name">ResultHandler</span><span>[</span><span class="type-name">F</span><span>, </span><span class="type-name">AppError</span><span>, </span><span class="type-name">String</span><span>] =
+    (</span><span class="identifier">error</span><span>: </span><span class="type-name">AppError</span><span>, </span><span class="identifier">details</span><span>: </span><span class="type-name">RetryDetails</span><span>) =&gt;
+      </span><span class="identifier">logMtlError</span><span>(</span><span class="identifier">error</span><span>, </span><span class="identifier">details</span><span>).</span><span class="identifier">as</span><span>(</span><span class="type-name">HandlerDecision</span><span>.</span><span class="type-name">Continue</span><span>)
+      
+}
+
+</span><span class="keyword">type</span><span> </span><span class="type-name">Effect</span><span>[</span><span class="type-name">A</span><span>] = </span><span class="type-name">EitherT</span><span>[</span><span class="type-name">IO</span><span>, </span><span class="type-name">AppError</span><span>, </span><span class="type-name">A</span><span>]
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">policy</span><span> = </span><span class="type-name">RetryPolicies</span><span>.</span><span class="identifier">limitRetries</span><span>[</span><span class="type-name">Effect</span><span>](</span><span class="number-literal">5</span><span>)
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">service</span><span> = </span><span class="keyword">new</span><span> </span><span class="type-name">Service</span><span>[</span><span class="type-name">Effect</span><span>](</span><span class="identifier">util</span><span>.</span><span class="type-name">FlakyHttpClient</span><span>())</span></code></pre>
+        <p>Retrying only on MTL errors:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">service</span><span>.</span><span class="identifier">findCoolCatGifRetryMtl</span><span>(</span><span class="identifier">policy</span><span>).</span><span class="identifier">value</span><span>.</span><span class="identifier">attempt</span><span>.</span><span class="identifier">unsafeRunTimed</span><span>(</span><span class="number-literal">1</span><span>.</span><span class="identifier">second</span><span>)
+</span><span class="comment">// res2: Option[Either[Throwable, Either[AppError, String]]] = Some(
+//   Left(java.io.IOException: Failed to download)
+// )</span></code></pre>
+        <p>Retrying on both exceptions and MTL errors:</p>
+        <pre><code class="nohighlight"><span class="identifier">service</span><span>.</span><span class="identifier">findCoolCatGifRetryAll</span><span>(</span><span class="identifier">policy</span><span>).</span><span class="identifier">value</span><span>.</span><span class="identifier">attempt</span><span>.</span><span class="identifier">unsafeRunTimed</span><span>(</span><span class="number-literal">1</span><span>.</span><span class="identifier">second</span><span>)
+</span><span class="comment">// Raised error java.io.IOException: Failed to download. Details RetryDetails(0,0 days,DelayAndRetry(0 days))
+// Raised error java.io.IOException: Failed to download. Details RetryDetails(1,0 days,DelayAndRetry(0 days))
+// Raised error java.io.IOException: Failed to download. Details RetryDetails(2,0 days,DelayAndRetry(0 days))
+// Raised MTL error AppError(Gif is not cool). Details RetryDetails(0,0 days,DelayAndRetry(0 days))
+// Raised MTL error AppError(Gif is not cool). Details RetryDetails(1,0 days,DelayAndRetry(0 days))
+// Raised MTL error AppError(Gif is not cool). Details RetryDetails(2,0 days,DelayAndRetry(0 days))
+// Raised MTL error AppError(Gif is not cool). Details RetryDetails(3,0 days,DelayAndRetry(0 days))
+// Raised MTL error AppError(Gif is not cool). Details RetryDetails(4,0 days,DelayAndRetry(0 days))
+// Raised MTL error AppError(Gif is not cool). Details RetryDetails(5,0 days,GiveUp)
+// res3: Option[Either[Throwable, Either[AppError, String]]] = Some(
+//   Right(Left(AppError(&quot;Gif is not cool&quot;)))
+// )</span></code></pre>
+
+        
+<hr class="footer-rule"/>
+<footer>
+  cats-retry is a <a href="https://typelevel.org/">Typelevel</a> project distributed under the <a href="https://www.apache.org/licenses/LICENSE-2.0.txt">Apache-2.0</a> license.
+</footer>
+
+
+      </main>
+
+    </div>
+
+  </body>
+
+</html>

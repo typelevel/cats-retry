@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+  <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="generator" content="Typelevel Laika + Helium Theme" />
+  <title>Adaptation</title>
+  
+  <meta name="author" content="Chris Birchall"/>
+  
+  <meta name="author" content="Luka Jacobowitz"/>
+  
+  <meta name="author" content="Alejandro Torres"/>
+  
+  <meta name="author" content="Cristian Cantarero Dávila"/>
+  
+  
+  <meta name="description" content="cats-retry"/>
+  
+  
+  
+  <link rel="icon" sizes="32x32" type="image/png" href="https://typelevel.org/img/favicon.png"/>
+  
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700">
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Fira+Mono:500">
+  
+  <link rel="stylesheet" type="text/css" href="helium/site/icofont.min.css" />
+    <link rel="stylesheet" type="text/css" href="helium/site/laika-helium.css" />
+  <script src="helium/site/laika-helium.js"></script>
+  
+  
+  <script> /* for avoiding page load transitions */ </script>
+</head>
+
+  <body>
+
+    <header id="top-bar" class="light-default dark-default">
+
+  <div class="row">
+    <a id="nav-icon">
+      <i class="icofont-laika navigationMenu" title="Navigation">&#xefa2;</i>
+    </a>
+    
+    
+  </div>
+
+  <a class="image-link" href="https://typelevel.org"><img src="https://typelevel.org/img/logo.svg"></a>
+
+  <div class="row links">
+    
+    <a class="icon-link svg-link" href="https://github.com/typelevel/cats-retry"><span class="github" title="Source Code"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+  <g class="svg-shape">
+    <path d="M49.995,1c-27.609,-0 -49.995,22.386 -49.995,50.002c-0,22.09 14.325,40.83 34.194,47.444c2.501,0.458 3.413,-1.086 3.413,-2.412c0,-1.185 -0.043,-4.331 -0.067,-8.503c-13.908,3.021 -16.843,-6.704 -16.843,-6.704c-2.274,-5.773 -5.552,-7.311 -5.552,-7.311c-4.54,-3.103 0.344,-3.042 0.344,-3.042c5.018,0.356 7.658,5.154 7.658,5.154c4.46,7.64 11.704,5.433 14.552,4.156c0.454,-3.232 1.744,-5.436 3.174,-6.685c-11.102,-1.262 -22.775,-5.553 -22.775,-24.713c-0,-5.457 1.949,-9.92 5.147,-13.416c-0.516,-1.265 -2.231,-6.348 0.488,-13.233c0,0 4.199,-1.344 13.751,5.126c3.988,-1.108 8.266,-1.663 12.518,-1.682c4.245,0.019 8.523,0.574 12.517,1.682c9.546,-6.47 13.736,-5.126 13.736,-5.126c2.728,6.885 1.013,11.968 0.497,13.233c3.204,3.496 5.141,7.959 5.141,13.416c0,19.209 -11.691,23.436 -22.83,24.673c1.795,1.544 3.394,4.595 3.394,9.26c0,6.682 -0.061,12.076 -0.061,13.715c0,1.338 0.899,2.894 3.438,2.406c19.853,-6.627 34.166,-25.354 34.166,-47.438c-0,-27.616 -22.389,-50.002 -50.005,-50.002"/>
+  </g>
+</svg></span></a>
+    
+    <a class="icon-link glyph-link" href="https://discord.gg/XF3CXcMzqD"><i class="icofont-laika chat" title="Chat">&#xeed5;</i></a>
+    
+    <a class="icon-link svg-link" href="https://fosstodon.org/@typelevel"><span class="mastodon" title="Mastodon"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <g class="svg-shape">
+    <path d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z"/>
+  </g>
+</svg></span></a>
+    
+  </div>  
+
+</header>
+    
+    <nav id="sidebar">
+
+  <div class="row">
+    
+    <a class="icon-link svg-link" href="https://github.com/typelevel/cats-retry"><span class="github" title="Source Code"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+  <g class="svg-shape">
+    <path d="M49.995,1c-27.609,-0 -49.995,22.386 -49.995,50.002c-0,22.09 14.325,40.83 34.194,47.444c2.501,0.458 3.413,-1.086 3.413,-2.412c0,-1.185 -0.043,-4.331 -0.067,-8.503c-13.908,3.021 -16.843,-6.704 -16.843,-6.704c-2.274,-5.773 -5.552,-7.311 -5.552,-7.311c-4.54,-3.103 0.344,-3.042 0.344,-3.042c5.018,0.356 7.658,5.154 7.658,5.154c4.46,7.64 11.704,5.433 14.552,4.156c0.454,-3.232 1.744,-5.436 3.174,-6.685c-11.102,-1.262 -22.775,-5.553 -22.775,-24.713c-0,-5.457 1.949,-9.92 5.147,-13.416c-0.516,-1.265 -2.231,-6.348 0.488,-13.233c0,0 4.199,-1.344 13.751,5.126c3.988,-1.108 8.266,-1.663 12.518,-1.682c4.245,0.019 8.523,0.574 12.517,1.682c9.546,-6.47 13.736,-5.126 13.736,-5.126c2.728,6.885 1.013,11.968 0.497,13.233c3.204,3.496 5.141,7.959 5.141,13.416c0,19.209 -11.691,23.436 -22.83,24.673c1.795,1.544 3.394,4.595 3.394,9.26c0,6.682 -0.061,12.076 -0.061,13.715c0,1.338 0.899,2.894 3.438,2.406c19.853,-6.627 34.166,-25.354 34.166,-47.438c-0,-27.616 -22.389,-50.002 -50.005,-50.002"/>
+  </g>
+</svg></span></a>
+    
+    <a class="icon-link glyph-link" href="https://discord.gg/XF3CXcMzqD"><i class="icofont-laika chat" title="Chat">&#xeed5;</i></a>
+    
+    <a class="icon-link svg-link" href="https://fosstodon.org/@typelevel"><span class="mastodon" title="Mastodon"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <g class="svg-shape">
+    <path d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z"/>
+  </g>
+</svg></span></a>
+    
+  </div>
+
+  <ul class="nav-list">
+    <li class="level1 nav-leaf"><a href="index.html">Getting started</a></li>
+    <li class="level1 nav-leaf"><a href="combinators.html">Combinators</a></li>
+    <li class="level1 nav-leaf"><a href="mtl-combinators.html">MTL Combinators</a></li>
+    <li class="level1 nav-leaf"><a href="policies.html">Retry policies</a></li>
+    <li class="level1 active nav-leaf"><a href="#">Adaptation</a></li>
+    <li class="level1 nav-leaf"><a href="migration.html">cats-retry v3 -&gt; v4 Migration Guide</a></li>
+  </ul>
+
+</nav>
+
+    <div id="container">
+
+      
+<nav id="page-nav">
+  <p class="header"><a href="#">Adaptation</a></p>
+
+  <ul class="nav-list">
+    <li class="level1 nav-leaf"><a href="#example-dynamodb-batch-write">Example: DynamoDB batch write</a></li>
+  </ul>
+
+  <p class="footer"></p>
+</nav>
+
+
+      <main class="content">
+
+        <h1 id="adaptation" class="title">Adaptation</h1>
+        <p>When faced with a failure or an error, stubbornly retrying the same action is
+        not always useful. Sometimes you want to <em>adapt</em> to the situation and try a
+        different action.</p>
+        <p>cats-retry supports this kind of adaptation.</p>
+        <p>When using any of the combinators, you pass in a result handler. This handler
+        can inspect the result of the action (or the error that the action raised,
+        depending on the combinator), perform any necessary logging, then decide what to
+        do next:</p>
+        <ul>
+          <li><code>Stop</code>, either because the result is a successful one, so there is no need to
+          retry, or because the error was so bad it&#39;s not worth retrying</li>
+          <li><code>Continue</code>, meaning to keep retrying, assuming the retry policy agrees to</li>
+          <li><code>Adapt</code> to a new action. This action will be used on subsequent retries.</li>
+        </ul>
+        
+        <h2 id="example-dynamodb-batch-write" class="section"><a class="anchor-link left" href="#example-dynamodb-batch-write"><i class="icofont-laika link">&#xef71;</i></a>Example: DynamoDB batch write</h2>
+        <p>DynamoDB provides an API operation called
+        <a href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html"><code>BatchWriteItem</code></a>
+        for efficiently inserting/updating multiple DB records in bulk, across one or
+        more DB tables.</p>
+        <p>The input to this operation is a map with the table names as keys, and lists of
+        write requests as values:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="type-name">Map</span><span>(
+  </span><span class="string-literal">&quot;TableA&quot;</span><span> -&gt; </span><span class="type-name">List</span><span>(
+    &lt;</span><span class="identifier">write</span><span> </span><span class="identifier">item</span><span> </span><span class="number-literal">1</span><span>&gt;,
+    &lt;</span><span class="identifier">write</span><span> </span><span class="identifier">item</span><span> </span><span class="number-literal">2</span><span>&gt;,
+    ...
+  ),
+  </span><span class="string-literal">&quot;TableB&quot;</span><span> -&gt; </span><span class="type-name">List</span><span>(
+    &lt;</span><span class="identifier">write</span><span> </span><span class="identifier">item</span><span> </span><span class="number-literal">3</span><span>&gt;,
+    &lt;</span><span class="identifier">write</span><span> </span><span class="identifier">item</span><span> </span><span class="number-literal">4</span><span>&gt;,
+    ...
+  )
+)</span></code></pre>
+        <p>Executing a <code>BatchWriteItem</code> operation can result in <em>partial</em> failure: you
+        attempted to write 10 records, 7 succeeded and 3 failed. In this case, you
+        usually want to retry <em>only</em> the 3 items that failed. Writing the whole batch of
+        10 again would be wasteful.</p>
+        <p>Of course, the second attempt to write the 3 failed items could also partially
+        fail: perhaps 2 succceeded this time, but 1 item failed again.</p>
+        <p>The DynamoDB API response helpfully contains a field called <code>UnprocessedItems</code>,
+        which is a collection of all the failed write requests, in just the right format
+        for sending in a subsequent <code>BatchWriteItem</code> request.</p>
+        <p>So we want to iterate as follows:</p>
+        <pre class="keep-together pdf epub"><code class="plaintext">remaining items = the whole batch
+while size(remaining items) &gt; 0:
+  1. attempt to write all remaining items
+  2. remaining items = UnprocessedItems in the API response</code></pre>
+        <p>AWS strongly recommends using an exponential backoff algorithm to insert delays
+        between the iterations of this loop, and we probably want to limit the total
+        number of retries, so we don&#39;t get stuck retrying forever in case of AWS issues.
+        This sounds like a perfect use case for cats-retry!</p>
+        <p>Let&#39;s assume we have a Scala DynamoDB client that simply wraps the AWS Java SDK
+        in Cats Effect <code>IO</code>:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">ddbClient</span><span> = </span><span class="identifier">util</span><span>.</span><span class="type-name">DDBClient</span><span>()</span></code></pre>
+        <p>and we have a helper method that turns a Java collection of write requests into
+        a <code>BatchWriteItemRequest</code>:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">software</span><span>.</span><span class="identifier">amazon</span><span>.</span><span class="identifier">awssdk</span><span>.</span><span class="identifier">services</span><span>.</span><span class="identifier">dynamodb</span><span>.</span><span class="identifier">model</span><span>.*
+</span><span class="keyword">import</span><span> </span><span class="identifier">java</span><span>.</span><span class="identifier">util</span><span>.</span><span class="type-name">List</span><span> </span><span class="keyword">as</span><span> </span><span class="type-name">JList</span><span>
+</span><span class="keyword">import</span><span> </span><span class="identifier">java</span><span>.</span><span class="identifier">util</span><span>.</span><span class="type-name">Map</span><span> </span><span class="keyword">as</span><span> </span><span class="type-name">JMap</span><span>
+
+</span><span class="keyword">def</span><span> </span><span class="declaration-name">buildRequest</span><span>(</span><span class="identifier">writeRequests</span><span>: </span><span class="type-name">JMap</span><span>[</span><span class="type-name">String</span><span>, </span><span class="type-name">JList</span><span>[</span><span class="type-name">WriteRequest</span><span>]]): </span><span class="type-name">BatchWriteItemRequest</span><span> = 
+  </span><span class="type-name">BatchWriteItemRequest</span><span>.</span><span class="identifier">builder</span><span>()
+    .</span><span class="identifier">requestItems</span><span>(</span><span class="identifier">writeRequests</span><span>)
+    .</span><span class="identifier">build</span><span>()</span></code></pre>
+        <p>and a batch of write requests that we want to perform:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="comment">// In a real application, this batch would not be empty!
+</span><span class="keyword">val</span><span> </span><span class="identifier">writeRequests</span><span>: </span><span class="type-name">JMap</span><span>[</span><span class="type-name">String</span><span>, </span><span class="type-name">JList</span><span>[</span><span class="type-name">WriteRequest</span><span>]] = </span><span class="type-name">JMap</span><span>.</span><span class="identifier">of</span><span>()</span></code></pre>
+        <p>Let&#39;s define a result handler to encode the retry logic we wrote in pseudocode above:</p>
+        <pre><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">effect</span><span>.</span><span class="type-name">IO</span><span>
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">effect</span><span>.</span><span class="identifier">unsafe</span><span>.</span><span class="identifier">implicits</span><span>.</span><span class="identifier">global</span><span>
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">retry</span><span>.*
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">handler</span><span>: </span><span class="type-name">ValueHandler</span><span>[</span><span class="type-name">IO</span><span>, </span><span class="type-name">BatchWriteItemResponse</span><span>] =
+  (</span><span class="identifier">response</span><span>: </span><span class="type-name">BatchWriteItemResponse</span><span>, </span><span class="identifier">details</span><span>: </span><span class="type-name">RetryDetails</span><span>) =&gt;
+    </span><span class="keyword">if</span><span> </span><span class="identifier">response</span><span>.</span><span class="identifier">hasUnprocessedItems</span><span>() </span><span class="keyword">then</span><span>
+      </span><span class="comment">// build a new BatchWriteItemRequest to retry only the requests that failed
+</span><span>      </span><span class="keyword">val</span><span> </span><span class="identifier">updatedRequest</span><span> = </span><span class="identifier">buildRequest</span><span>(</span><span class="identifier">response</span><span>.</span><span class="identifier">unprocessedItems</span><span>())
+
+      </span><span class="comment">// adapt our action to execute the updated request next time
+</span><span>      </span><span class="keyword">val</span><span> </span><span class="identifier">updatedAction</span><span> = </span><span class="identifier">ddbClient</span><span>.</span><span class="identifier">batchWriteItem</span><span>(</span><span class="identifier">updatedRequest</span><span>)
+      </span><span class="type-name">IO</span><span>.</span><span class="identifier">pure</span><span>(</span><span class="type-name">HandlerDecision</span><span>.</span><span class="type-name">Adapt</span><span>(</span><span class="identifier">updatedAction</span><span>))
+    </span><span class="keyword">else</span><span>
+      </span><span class="comment">// all the write requests succeeded, so we are done
+</span><span>      </span><span class="type-name">IO</span><span>.</span><span class="identifier">pure</span><span>(</span><span class="type-name">HandlerDecision</span><span>.</span><span class="type-name">Stop</span><span>)</span></code></pre>
+        <p>We also need a retry policy. We&#39;ll use exponential backoff, as recommended by
+        AWS, and limit it to 5 retries:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="type-name">RetryPolicies</span><span>.*
+</span><span class="keyword">import</span><span> </span><span class="identifier">scala</span><span>.</span><span class="identifier">concurrent</span><span>.</span><span class="identifier">duration</span><span>.*
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">policy</span><span> = </span><span class="identifier">limitRetries</span><span>[</span><span class="type-name">IO</span><span>](</span><span class="number-literal">5</span><span>) </span><span class="identifier">join</span><span> </span><span class="identifier">exponentialBackoff</span><span>[</span><span class="type-name">IO</span><span>](</span><span class="number-literal">10</span><span>.</span><span class="identifier">milliseconds</span><span>)</span></code></pre>
+        <p>Our initial action will attempt to write the entire batch:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">initialRequest</span><span> = </span><span class="identifier">buildRequest</span><span>(</span><span class="identifier">writeRequests</span><span>)
+</span><span class="keyword">val</span><span> </span><span class="identifier">action</span><span> = </span><span class="identifier">ddbClient</span><span>.</span><span class="identifier">batchWriteItem</span><span>(</span><span class="identifier">initialRequest</span><span>)</span></code></pre>
+        <p>Now we have all the pieces we need to call <code>retryingOnFailures</code>:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">io</span><span> = </span><span class="identifier">retryingOnFailures</span><span>(</span><span class="identifier">action</span><span>)(</span><span class="identifier">policy</span><span>, </span><span class="identifier">handler</span><span>)</span></code></pre>
+        <p>To recap, executing this <code>IO</code> will:</p>
+        <ul>
+          <li>first attempt to execute the entire batch of write requests using <code>BatchWriteItem</code></li>
+          <li>retry on partial failure, adapting the action to retry only the failed write requests</li>
+          <li>iterate until there are no more failed write requests</li>
+          <li>retry up to 5 times, with an exponentially increasing delay between retries</li>
+        </ul>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">io</span><span>.</span><span class="identifier">unsafeRunSync</span><span>()
+</span><span class="comment">// res0: Either[BatchWriteItemResponse, BatchWriteItemResponse] = Right(
+//   BatchWriteItemResponse()
+// )</span></code></pre>
+
+        
+<hr class="footer-rule"/>
+<footer>
+  cats-retry is a <a href="https://typelevel.org/">Typelevel</a> project distributed under the <a href="https://www.apache.org/licenses/LICENSE-2.0.txt">Apache-2.0</a> license.
+</footer>
+
+
+      </main>
+
+    </div>
+
+  </body>
+
+</html>

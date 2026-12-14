@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+  <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="generator" content="Typelevel Laika + Helium Theme" />
+  <title>Retry policies</title>
+  
+  <meta name="author" content="Chris Birchall"/>
+  
+  <meta name="author" content="Luka Jacobowitz"/>
+  
+  <meta name="author" content="Alejandro Torres"/>
+  
+  <meta name="author" content="Cristian Cantarero Dávila"/>
+  
+  
+  <meta name="description" content="cats-retry"/>
+  
+  
+  
+  <link rel="icon" sizes="32x32" type="image/png" href="https://typelevel.org/img/favicon.png"/>
+  
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700">
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Fira+Mono:500">
+  
+  <link rel="stylesheet" type="text/css" href="helium/site/icofont.min.css" />
+    <link rel="stylesheet" type="text/css" href="helium/site/laika-helium.css" />
+  <script src="helium/site/laika-helium.js"></script>
+  
+  
+  <script> /* for avoiding page load transitions */ </script>
+</head>
+
+  <body>
+
+    <header id="top-bar" class="light-default dark-default">
+
+  <div class="row">
+    <a id="nav-icon">
+      <i class="icofont-laika navigationMenu" title="Navigation">&#xefa2;</i>
+    </a>
+    
+    
+  </div>
+
+  <a class="image-link" href="https://typelevel.org"><img src="https://typelevel.org/img/logo.svg"></a>
+
+  <div class="row links">
+    
+    <a class="icon-link svg-link" href="https://github.com/typelevel/cats-retry"><span class="github" title="Source Code"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+  <g class="svg-shape">
+    <path d="M49.995,1c-27.609,-0 -49.995,22.386 -49.995,50.002c-0,22.09 14.325,40.83 34.194,47.444c2.501,0.458 3.413,-1.086 3.413,-2.412c0,-1.185 -0.043,-4.331 -0.067,-8.503c-13.908,3.021 -16.843,-6.704 -16.843,-6.704c-2.274,-5.773 -5.552,-7.311 -5.552,-7.311c-4.54,-3.103 0.344,-3.042 0.344,-3.042c5.018,0.356 7.658,5.154 7.658,5.154c4.46,7.64 11.704,5.433 14.552,4.156c0.454,-3.232 1.744,-5.436 3.174,-6.685c-11.102,-1.262 -22.775,-5.553 -22.775,-24.713c-0,-5.457 1.949,-9.92 5.147,-13.416c-0.516,-1.265 -2.231,-6.348 0.488,-13.233c0,0 4.199,-1.344 13.751,5.126c3.988,-1.108 8.266,-1.663 12.518,-1.682c4.245,0.019 8.523,0.574 12.517,1.682c9.546,-6.47 13.736,-5.126 13.736,-5.126c2.728,6.885 1.013,11.968 0.497,13.233c3.204,3.496 5.141,7.959 5.141,13.416c0,19.209 -11.691,23.436 -22.83,24.673c1.795,1.544 3.394,4.595 3.394,9.26c0,6.682 -0.061,12.076 -0.061,13.715c0,1.338 0.899,2.894 3.438,2.406c19.853,-6.627 34.166,-25.354 34.166,-47.438c-0,-27.616 -22.389,-50.002 -50.005,-50.002"/>
+  </g>
+</svg></span></a>
+    
+    <a class="icon-link glyph-link" href="https://discord.gg/XF3CXcMzqD"><i class="icofont-laika chat" title="Chat">&#xeed5;</i></a>
+    
+    <a class="icon-link svg-link" href="https://fosstodon.org/@typelevel"><span class="mastodon" title="Mastodon"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <g class="svg-shape">
+    <path d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z"/>
+  </g>
+</svg></span></a>
+    
+  </div>  
+
+</header>
+    
+    <nav id="sidebar">
+
+  <div class="row">
+    
+    <a class="icon-link svg-link" href="https://github.com/typelevel/cats-retry"><span class="github" title="Source Code"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+  <g class="svg-shape">
+    <path d="M49.995,1c-27.609,-0 -49.995,22.386 -49.995,50.002c-0,22.09 14.325,40.83 34.194,47.444c2.501,0.458 3.413,-1.086 3.413,-2.412c0,-1.185 -0.043,-4.331 -0.067,-8.503c-13.908,3.021 -16.843,-6.704 -16.843,-6.704c-2.274,-5.773 -5.552,-7.311 -5.552,-7.311c-4.54,-3.103 0.344,-3.042 0.344,-3.042c5.018,0.356 7.658,5.154 7.658,5.154c4.46,7.64 11.704,5.433 14.552,4.156c0.454,-3.232 1.744,-5.436 3.174,-6.685c-11.102,-1.262 -22.775,-5.553 -22.775,-24.713c-0,-5.457 1.949,-9.92 5.147,-13.416c-0.516,-1.265 -2.231,-6.348 0.488,-13.233c0,0 4.199,-1.344 13.751,5.126c3.988,-1.108 8.266,-1.663 12.518,-1.682c4.245,0.019 8.523,0.574 12.517,1.682c9.546,-6.47 13.736,-5.126 13.736,-5.126c2.728,6.885 1.013,11.968 0.497,13.233c3.204,3.496 5.141,7.959 5.141,13.416c0,19.209 -11.691,23.436 -22.83,24.673c1.795,1.544 3.394,4.595 3.394,9.26c0,6.682 -0.061,12.076 -0.061,13.715c0,1.338 0.899,2.894 3.438,2.406c19.853,-6.627 34.166,-25.354 34.166,-47.438c-0,-27.616 -22.389,-50.002 -50.005,-50.002"/>
+  </g>
+</svg></span></a>
+    
+    <a class="icon-link glyph-link" href="https://discord.gg/XF3CXcMzqD"><i class="icofont-laika chat" title="Chat">&#xeed5;</i></a>
+    
+    <a class="icon-link svg-link" href="https://fosstodon.org/@typelevel"><span class="mastodon" title="Mastodon"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <g class="svg-shape">
+    <path d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z"/>
+  </g>
+</svg></span></a>
+    
+  </div>
+
+  <ul class="nav-list">
+    <li class="level1 nav-leaf"><a href="index.html">Getting started</a></li>
+    <li class="level1 nav-leaf"><a href="combinators.html">Combinators</a></li>
+    <li class="level1 nav-leaf"><a href="mtl-combinators.html">MTL Combinators</a></li>
+    <li class="level1 active nav-leaf"><a href="#">Retry policies</a></li>
+    <li class="level1 nav-leaf"><a href="adaptation.html">Adaptation</a></li>
+    <li class="level1 nav-leaf"><a href="migration.html">cats-retry v3 -&gt; v4 Migration Guide</a></li>
+  </ul>
+
+</nav>
+
+    <div id="container">
+
+      
+<nav id="page-nav">
+  <p class="header"><a href="#">Retry policies</a></p>
+
+  <ul class="nav-list">
+    <li class="level1 nav-leaf"><a href="#built-in-policies">Built-in policies</a></li>
+    <li class="level1 nav-leaf"><a href="#dynamic-policies">Dynamic policies</a></li>
+    <li class="level1 nav-leaf"><a href="#policy-transformers">Policy transformers</a></li>
+    <li class="level1 nav-node"><a href="#composing-policies">Composing policies</a></li>
+    <li class="level2 nav-leaf"><a href="#join">join</a></li>
+    <li class="level2 nav-leaf"><a href="#meet">meet</a></li>
+    <li class="level2 nav-leaf"><a href="#followedby">followedBy</a></li>
+    <li class="level2 nav-leaf"><a href="#mapdelay-flatmapdelay">mapDelay, flatMapDelay</a></li>
+    <li class="level2 nav-leaf"><a href="#mapk">mapK</a></li>
+    <li class="level1 nav-leaf"><a href="#writing-your-own-policy">Writing your own policy</a></li>
+  </ul>
+
+  <p class="footer"></p>
+</nav>
+
+
+      <main class="content">
+
+        <h1 id="retry-policies" class="title">Retry policies</h1>
+        <p>A retry policy is a function that takes as input:</p>
+        <ul>
+          <li>the result of the last execution of the action, which might be a value or an error</li>
+          <li>a <code>RetryStatus</code> containing details of the retries and delays so far</li>
+        </ul>
+        <p>and returns a <code>PolicyDecision</code> in a monoidal context:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">RetryPolicy</span><span>[</span><span class="type-name">F</span><span>[</span><span class="identifier">_</span><span>], </span><span class="type-name">Res</span><span>](
+    </span><span class="identifier">decideNextRetry</span><span>: (</span><span class="type-name">Res</span><span>, </span><span class="type-name">RetryStatus</span><span>) =&gt; </span><span class="type-name">F</span><span>[</span><span class="type-name">PolicyDecision</span><span>]
+)</span></code></pre>
+        <p>The policy decision can be one of two things:</p>
+        <ol class="arabic">
+          <li>we should delay for some amount of time, possibly zero, and then retry</li>
+          <li>we should stop retrying and give up</li>
+        </ol>
+        
+        <h2 id="built-in-policies" class="section"><a class="anchor-link left" href="#built-in-policies"><i class="icofont-laika link">&#xef71;</i></a>Built-in policies</h2>
+        <p>There are a number of policies available in <code>cats.retry.RetryPolicies</code>, including:</p>
+        <ul>
+          <li><code>constantDelay</code> (retry forever, with a fixed delay between retries)</li>
+          <li><code>limitRetries</code> (retry up to N times, with no delay between retries)</li>
+          <li><code>exponentialBackoff</code> (double the delay after each retry)</li>
+          <li><code>fibonacciBackoff</code> (<code>delay(n) = (delay(n - 2) + delay(n - 1)</code>)</li>
+          <li><code>fullJitter</code> (randomised exponential backoff)</li>
+        </ul>
+        <p>All of these are &quot;static&quot; policies, in the sense that they ignore the
+        result of the last attempt and decide what to do based only on the
+        <code>RetryStatus</code>.</p>
+        
+        <h2 id="dynamic-policies" class="section"><a class="anchor-link left" href="#dynamic-policies"><i class="icofont-laika link">&#xef71;</i></a>Dynamic policies</h2>
+        <p>In general we recommend using combinations of the built-in static policies to
+        build your retry policy, and only inspecting the action&#39;s result in the result
+        handler. This separation of concerns, keeping the retry policy simple and
+        encapsulating all the dynamic logic in the result handler, makes your retry
+        logic easy to reason about.</p>
+        <p>However, there are use scenarios where you need a more powerful retry policy.
+        For example, you might want to use a short constant delay for most errors, but
+        switch to exponential backoff when your requests to another service are
+        throttled.</p>
+        <p>You can build a dynamic policy like this using <code>RetryPolicies.dynamic</code>:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">policy</span><span> = </span><span class="identifier">dynamic</span><span>[</span><span class="type-name">IO</span><span>, </span><span class="type-name">Throwable</span><span>] {
+  </span><span class="keyword">case</span><span> </span><span class="identifier">_</span><span>: </span><span class="type-name">ProvisionedThroughputExceeded</span><span> =&gt; </span><span class="identifier">exponentialBackoff</span><span>(</span><span class="number-literal">500</span><span>.</span><span class="identifier">millis</span><span>)
+  </span><span class="keyword">case</span><span> </span><span class="identifier">_</span><span>                                =&gt; </span><span class="identifier">constantDelay</span><span>(</span><span class="number-literal">100</span><span>.</span><span class="identifier">millis</span><span>)
+}</span></code></pre>
+        
+        <h2 id="policy-transformers" class="section"><a class="anchor-link left" href="#policy-transformers"><i class="icofont-laika link">&#xef71;</i></a>Policy transformers</h2>
+        <p>There are also a few combinators to transform policies, including:</p>
+        <ul>
+          <li><code>capDelay</code> (set an upper bound on the delay between retries)</li>
+          <li><code>limitRetriesByDelay</code> (give up when the delay between retries reaches a
+          certain limit)</li>
+          <li><code>limitRetriesByCumulativeDelay</code> (give up when the total delay reaches a
+          certain limit)</li>
+        </ul>
+        
+        <h2 id="composing-policies" class="section"><a class="anchor-link left" href="#composing-policies"><i class="icofont-laika link">&#xef71;</i></a>Composing policies</h2>
+        <p><code>cats-retry</code> offers several ways of composing policies together.</p>
+        
+        <h3 id="join" class="section"><a class="anchor-link left" href="#join"><i class="icofont-laika link">&#xef71;</i></a>join</h3>
+        <p>First up is the <code>join</code> operation, it has the following semantics:</p>
+        <ul>
+          <li>If either of the policies wants to give up, the combined policy gives up.</li>
+          <li>If both policies want to delay and retry, the <em>longer</em> of the two delays is
+          chosen.</li>
+        </ul>
+        <p>This way of combining policies implies:</p>
+        <ul>
+          <li>That combining two identical policies result in this same policy.</li>
+          <li>That the order you combine policies doesn&#39;t affect the resulted policy.</li>
+        </ul>
+        <p>That is to say, <code>join</code> is associative, commutative and idempotent, which makes it a <code>Semilattice</code>.
+        Furthermore, it also forms a <code>BoundedSemilattice</code>, as there is also a neutral element for combining with <code>join</code>, which is a simple policy that retries with no delay and never gives up.
+        This makes it very useful for combining two policies with a lower bounded delay.</p>
+        <p>For an example of composing policies like this, we can use <code>join</code> to create a policy that retries up to 5 times, starting with a 10 ms delay and increasing
+        exponentially:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.*
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">effect</span><span>.</span><span class="type-name">IO</span><span>
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">syntax</span><span>.</span><span class="identifier">all</span><span>.*
+</span><span class="keyword">import</span><span> </span><span class="identifier">scala</span><span>.</span><span class="identifier">concurrent</span><span>.</span><span class="identifier">duration</span><span>.*
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">retry</span><span>.</span><span class="type-name">RetryPolicy</span><span>
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">retry</span><span>.</span><span class="type-name">RetryPolicies</span><span>.*
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">policy</span><span> = </span><span class="identifier">limitRetries</span><span>[</span><span class="type-name">IO</span><span>](</span><span class="number-literal">5</span><span>) </span><span class="identifier">join</span><span> </span><span class="identifier">exponentialBackoff</span><span>[</span><span class="type-name">IO</span><span>](</span><span class="number-literal">10</span><span>.</span><span class="identifier">milliseconds</span><span>)</span></code></pre>
+        
+        <h3 id="meet" class="section"><a class="anchor-link left" href="#meet"><i class="icofont-laika link">&#xef71;</i></a>meet</h3>
+        <p>The next operation is <code>meet</code>, it is the dual of <code>join</code> and has the following semantics:</p>
+        <ul>
+          <li>If <em>both</em> of the policies wants to give up, the combined policy gives up.</li>
+          <li>If both policies want to delay and retry, the <em>shorter</em> of the two delays is
+          chosen.</li>
+        </ul>
+        <p>Just like <code>join</code>, <code>meet</code> is also associative, commutative and idempotent, which implies:</p>
+        <ul>
+          <li>That combining two identical policies result in this same policy.</li>
+          <li>That the order you combine policies doesn&#39;t affect the resulted policy.</li>
+        </ul>
+        <p>You can use <code>meet</code> to compose policies where you want an upper bound on the delay.
+        As an example the <code>capDelay</code> combinator is implemented using <code>meet</code>:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">capDelay</span><span>[</span><span class="type-name">F</span><span>[</span><span class="identifier">_</span><span>]: </span><span class="type-name">Applicative</span><span>, </span><span class="type-name">Res</span><span>](
+    </span><span class="identifier">cap</span><span>: </span><span class="type-name">FiniteDuration</span><span>,
+    </span><span class="identifier">policy</span><span>: </span><span class="type-name">RetryPolicy</span><span>[</span><span class="type-name">F</span><span>, </span><span class="type-name">Res</span><span>]
+): </span><span class="type-name">RetryPolicy</span><span>[</span><span class="type-name">F</span><span>, </span><span class="type-name">Res</span><span>] =
+  </span><span class="identifier">policy</span><span>.</span><span class="identifier">meet</span><span>(</span><span class="identifier">constantDelay</span><span>(</span><span class="identifier">cap</span><span>))
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">neverAbove5Minutes</span><span> = </span><span class="identifier">capDelay</span><span>(</span><span class="number-literal">5</span><span>.</span><span class="identifier">minutes</span><span>, </span><span class="identifier">exponentialBackoff</span><span>[</span><span class="type-name">IO</span><span>](</span><span class="number-literal">10</span><span>.</span><span class="identifier">milliseconds</span><span>))</span></code></pre>
+        <p>Retry policies form a distributive lattice, as <code>meet</code> and <code>join</code> both distribute over each other.</p>
+        <p>As we feel that the <code>join</code> operation is more common,
+        we use it as the canonical <code>BoundedSemilattice</code> instance found in the companion object.
+        This means you can use it with the standard Cats semigroup syntax like this:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span>
+</span><span class="identifier">limitRetries</span><span>[</span><span class="type-name">IO</span><span>](</span><span class="number-literal">5</span><span>) |+| </span><span class="identifier">constantDelay</span><span>[</span><span class="type-name">IO</span><span>](</span><span class="number-literal">100</span><span>.</span><span class="identifier">milliseconds</span><span>)</span></code></pre>
+        
+        <h3 id="followedby" class="section"><a class="anchor-link left" href="#followedby"><i class="icofont-laika link">&#xef71;</i></a>followedBy</h3>
+        <p>There is also an operator <code>followedBy</code> to sequentially compose policies, i.e. if the first one wants to give up, use the second one.
+        As an example, we can retry with a 100ms delay 5 times and then retry every minute:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">retry5times100millis</span><span> = </span><span class="identifier">constantDelay</span><span>[</span><span class="type-name">IO</span><span>](</span><span class="number-literal">100</span><span>.</span><span class="identifier">millis</span><span>) |+| </span><span class="identifier">limitRetries</span><span>[</span><span class="type-name">IO</span><span>](</span><span class="number-literal">5</span><span>)
+
+</span><span class="identifier">retry5times100millis</span><span>.</span><span class="identifier">followedBy</span><span>(</span><span class="identifier">constantDelay</span><span>[</span><span class="type-name">IO</span><span>](</span><span class="number-literal">1</span><span>.</span><span class="identifier">minute</span><span>))</span></code></pre>
+        <p><code>followedBy</code> is an associative operation and forms a <code>Monoid</code> with a policy that always gives up as its identity:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="comment">// This is equal to just calling constantDelay[IO](200.millis)
+</span><span class="identifier">constantDelay</span><span>[</span><span class="type-name">IO</span><span>](</span><span class="number-literal">200</span><span>.</span><span class="identifier">millis</span><span>).</span><span class="identifier">followedBy</span><span>(</span><span class="identifier">alwaysGiveUp</span><span>)</span></code></pre>
+        <p>Currently we don&#39;t provide such an instance, as it would clash with the <code>BoundedSemilattice</code> instance described earlier.</p>
+        
+        <h3 id="mapdelay-flatmapdelay" class="section"><a class="anchor-link left" href="#mapdelay-flatmapdelay"><i class="icofont-laika link">&#xef71;</i></a>mapDelay, flatMapDelay</h3>
+        <p>The <code>mapDelay</code> and <code>flatMapDelay</code> operators work just like <code>map</code> and <code>flatMap</code>, but allow you to map on the <code>FiniteDuration</code> that represents the retry delay.</p>
+        <p>As a simple example, it allows us to add a specific delay of 10ms on top of an existing policy:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">fibonacciBackoff</span><span>[</span><span class="type-name">IO</span><span>](</span><span class="number-literal">200</span><span>.</span><span class="identifier">millis</span><span>).</span><span class="identifier">mapDelay</span><span>(</span><span class="identifier">_</span><span> + </span><span class="number-literal">10</span><span>.</span><span class="identifier">millis</span><span>)</span></code></pre>
+        <p>Furthermore, <code>flatMapDelay</code> also allows us to depend on certain effects to evaluate how to modify the delay:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">def</span><span> </span><span class="declaration-name">determineDelay</span><span>: </span><span class="type-name">IO</span><span>[</span><span class="type-name">FiniteDuration</span><span>] = ???
+
+</span><span class="identifier">fibonacciBackoff</span><span>[</span><span class="type-name">IO</span><span>](</span><span class="number-literal">200</span><span>.</span><span class="identifier">millis</span><span>).</span><span class="identifier">flatMapDelay</span><span> { </span><span class="identifier">currentDelay</span><span> =&gt;
+  </span><span class="keyword">if</span><span> (</span><span class="identifier">currentDelay</span><span> &lt; </span><span class="number-literal">500</span><span>.</span><span class="identifier">millis</span><span>) </span><span class="identifier">currentDelay</span><span>.</span><span class="identifier">pure</span><span>[</span><span class="type-name">IO</span><span>]
+  </span><span class="keyword">else</span><span> </span><span class="identifier">determineDelay</span><span>
+}</span></code></pre>
+        
+        <h3 id="mapk" class="section"><a class="anchor-link left" href="#mapk"><i class="icofont-laika link">&#xef71;</i></a>mapK</h3>
+        <p>If you&#39;ve defined a <code>RetryPolicy[F]</code>, but you need a <code>RetryPolicy</code> for another effect type <code>G[_]</code>, you can use <code>mapK</code> to convert from one to the other.
+        For example, you might have defined a custom <code>RetryPolicy[cats.effect.IO]</code> and for another part of the app you might need a <code>RetryPolicy[Kleisli[IO]]</code>:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">effect</span><span>.</span><span class="type-name">LiftIO</span><span>
+</span><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">data</span><span>.</span><span class="type-name">Kleisli</span><span>
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">customPolicy</span><span>: </span><span class="type-name">RetryPolicy</span><span>[</span><span class="type-name">IO</span><span>, </span><span class="type-name">Any</span><span>] = 
+  </span><span class="identifier">limitRetries</span><span>[</span><span class="type-name">IO</span><span>](</span><span class="number-literal">5</span><span>).</span><span class="identifier">join</span><span>(</span><span class="identifier">constantDelay</span><span>[</span><span class="type-name">IO</span><span>](</span><span class="number-literal">100</span><span>.</span><span class="identifier">milliseconds</span><span>))
+
+</span><span class="identifier">customPolicy</span><span>.</span><span class="identifier">mapK</span><span>[</span><span class="type-name">Kleisli</span><span>[</span><span class="type-name">IO</span><span>, </span><span class="type-name">String</span><span>, *]](</span><span class="type-name">LiftIO</span><span>.</span><span class="identifier">liftK</span><span>[</span><span class="type-name">Kleisli</span><span>[</span><span class="type-name">IO</span><span>, </span><span class="type-name">String</span><span>, *]])</span></code></pre>
+        
+        <h2 id="writing-your-own-policy" class="section"><a class="anchor-link left" href="#writing-your-own-policy"><i class="icofont-laika link">&#xef71;</i></a>Writing your own policy</h2>
+        <p>The easiest way to define a custom retry policy is to use <code>RetryPolicy.lift</code>,
+        specifying the monad you need to work in:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">cats</span><span>.</span><span class="identifier">retry</span><span>.{</span><span class="type-name">RetryPolicy</span><span>, </span><span class="type-name">PolicyDecision</span><span>}
+</span><span class="keyword">import</span><span> </span><span class="identifier">java</span><span>.</span><span class="identifier">time</span><span>.{</span><span class="type-name">LocalDate</span><span>, </span><span class="type-name">DayOfWeek</span><span>}
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">onlyRetryOnTuesdays</span><span> = </span><span class="type-name">RetryPolicy</span><span>.</span><span class="identifier">lift</span><span>[</span><span class="type-name">IO</span><span>, </span><span class="type-name">Any</span><span>] { (</span><span class="identifier">_</span><span>, </span><span class="identifier">_</span><span>) =&gt;
+  </span><span class="keyword">if</span><span> (</span><span class="type-name">LocalDate</span><span>.</span><span class="identifier">now</span><span>().</span><span class="identifier">getDayOfWeek</span><span>() == </span><span class="type-name">DayOfWeek</span><span>.</span><span class="type-name">TUESDAY</span><span>) {
+    </span><span class="type-name">PolicyDecision</span><span>.</span><span class="type-name">DelayAndRetry</span><span>(</span><span class="identifier">delay</span><span> = </span><span class="number-literal">100</span><span>.</span><span class="identifier">milliseconds</span><span>)
+  } </span><span class="keyword">else</span><span> {
+    </span><span class="type-name">PolicyDecision</span><span>.</span><span class="type-name">GiveUp</span><span>
+  }
+}</span></code></pre>
+
+        
+<hr class="footer-rule"/>
+<footer>
+  cats-retry is a <a href="https://typelevel.org/">Typelevel</a> project distributed under the <a href="https://www.apache.org/licenses/LICENSE-2.0.txt">Apache-2.0</a> license.
+</footer>
+
+
+      </main>
+
+    </div>
+
+  </body>
+
+</html>
