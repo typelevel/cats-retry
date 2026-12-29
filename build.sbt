@@ -50,7 +50,7 @@ ThisBuild / githubWorkflowBuild += WorkflowStep.Run(
 )
 
 val catsVersion             = "2.13.0"
-val catsEffectVersion       = "3.7.1"
+val catsEffectVersion       = "3.7.2"
 val catsMtlVersion          = "1.7.0"
 val munitVersion            = "1.3.1"
 val munitCatsEffectVersion  = "2.2.1"
