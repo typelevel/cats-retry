@@ -111,17 +111,18 @@ Just like `join`, `meet` is also associative, commutative and idempotent, which 
 * That combining two identical policies result in this same policy.
 * That the order you combine policies doesn't affect the resulted policy.
 
-You can use `meet` to compose policies where you want an upper bound on the delay.
-As an example the `capDelay` combinator is implemented using `meet`:
+You can use `meet` to follow whichever of two policies retries sooner:
 
 ```scala mdoc:silent
-def capDelay[F[_]: Applicative, Res](
-    cap: FiniteDuration,
-    policy: RetryPolicy[F, Res]
-): RetryPolicy[F, Res] =
-  policy.meet(constantDelay(cap))
+val atMostOneMinute = exponentialBackoff[IO](10.milliseconds) meet constantDelay[IO](1.minute)
+```
 
-val neverAbove5Minutes = capDelay(5.minutes, exponentialBackoff[IO](10.milliseconds))
+Keep in mind that the combined policy only gives up when *both* policies give up, and `constantDelay` never does.
+If you want an upper bound on the delay without changing when the policy gives up, use `capDelay`:
+
+```scala mdoc:silent
+val neverAbove5Minutes =
+  capDelay(5.minutes, limitRetries[IO](5) join exponentialBackoff[IO](10.milliseconds))
 ```
 
 Retry policies form a distributive lattice, as `meet` and `join` both distribute over each other.

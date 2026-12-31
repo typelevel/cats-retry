@@ -190,6 +190,20 @@ class RetryPoliciesSuite extends CatsEffectSuite with ScalaCheckSuite:
     }
   }
 
+  property("capDelay - gives up when the underlying policy gives up") {
+    forAll { (status: RetryStatus) =>
+      assertEquals(
+        capDelay(100.milliseconds, alwaysGiveUp[Id]).decideNextRetry((), status),
+        GiveUp
+      )
+      assertEquals(
+        capDelay(100.milliseconds, limitRetries[Id](2) join constantDelay[Id](1.second))
+          .decideNextRetry((), status.copy(retriesSoFar = 2)),
+        GiveUp
+      )
+    }
+  }
+
   test(
     "limitRetriesByDelay - give up if the underlying policy chooses a delay greater than the threshold"
   ) {

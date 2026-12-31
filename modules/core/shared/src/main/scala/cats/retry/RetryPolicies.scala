@@ -118,13 +118,17 @@ object RetryPolicies:
       show"fullJitter(baseDelay=$baseDelay)"
     )
 
-  /** Set an upper bound on any individual delay produced by the given policy.
+  /** Set an upper bound on any individual delay produced by the given policy. If the given policy decides to
+    * give up, the capped policy gives up as well.
     */
   def capDelay[F[_]: Applicative, Res](
       cap: FiniteDuration,
       policy: RetryPolicy[F, Res]
   ): RetryPolicy[F, Res] =
-    policy.meet(constantDelay(cap))
+    RetryPolicy.withShow[F, Res](
+      policy.mapDelay(_ min cap).decideNextRetry,
+      show"capDelay(cap=$cap, $policy)"
+    )
 
   /** Add an upper bound to a policy such that once the given time-delay amount <b>per try</b> has been
     * reached or exceeded, the policy will stop retrying and give up. If you need to stop retrying once
